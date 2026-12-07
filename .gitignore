@@ -19,7 +19,7 @@ __pycache__/
 Thumbs.db
 
 # Model Weights & Ultralytics Cache
-*.pt
+models/detection/*.pt
 *.pth
 *.onnx
 models/detection/.ultralytics/
