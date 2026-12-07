@@ -168,3 +168,39 @@ th, td {
 th { color: var(--muted); font-weight: 600; }
 
 .feedback { margin-top: 8px; font-size: 0.82rem; color: var(--accent); }
+
+.disclaimer-banner {
+  background: #7c2d12;
+  color: #ffedd5;
+  padding: 8px 24px;
+  font-size: 0.82rem;
+  border-bottom: 1px solid #ea580c;
+  text-align: center;
+}
+
+.plots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 14px;
+}
+
+.plots-grid figure {
+  margin: 0;
+  background: #0f172a;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.plots-grid img {
+  width: 100%;
+  border-radius: 6px;
+  display: block;
+}
+
+.plots-grid figcaption {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-align: center;
+}

@@ -209,15 +209,20 @@ def stop_simulation():
 
 @router.get("/metrics")
 def get_simulation_metrics():
-    """Return live step metrics, last completed simulation results, and saved benchmark comparison."""
-    comparison_path = PROJECT_ROOT / "evaluation" / "baseline_comparison.json"
-    baseline_comparison = None
-    if comparison_path.exists():
+    """Return live step metrics, last completed simulation results, and saved benchmark/M5/M6 data."""
+    def _load_json(rel: Path):
+        if not rel.exists():
+            return None
         try:
-            with open(comparison_path, encoding="utf-8") as fh:
-                baseline_comparison = json.load(fh)
+            with open(rel, encoding="utf-8") as fh:
+                return json.load(fh)
         except Exception:
-            baseline_comparison = None
+            return None
+
+    baseline_comparison = _load_json(PROJECT_ROOT / "evaluation" / "baseline_comparison.json")
+    m5_experiments = _load_json(PROJECT_ROOT / "evaluation" / "m5_experiment_results.json")
+    m6_robustness = _load_json(PROJECT_ROOT / "evaluation" / "m6_robustness_results.json")
+    detection_eval = _load_json(PROJECT_ROOT / "evaluation" / "detection_evaluation.json")
 
     with _sim_lock:
         return {
@@ -229,6 +234,9 @@ def get_simulation_metrics():
             "last_result": _sim_state["last_result"],
             "last_error": _sim_state["last_error"],
             "baseline_comparison": baseline_comparison,
+            "m5_experiments": m5_experiments,
+            "m6_robustness": m6_robustness,
+            "detection_evaluation": detection_eval,
         }
 
 

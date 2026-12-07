@@ -62,17 +62,21 @@ async function refreshAll() {
       document.getElementById("m-tp").textContent = lastRes.total_throughput;
     }
 
-    // Baseline comparison table
-    const cmp = simMetrics.baseline_comparison;
-    const baseBody = document.querySelector("#baseline-table tbody");
-    if (cmp && baseBody) {
-      baseBody.innerHTML = "";
-      for (const [scen, ctrls] of Object.entries(cmp)) {
-        for (const [ctrl, vals] of Object.entries(ctrls)) {
-          const tr = document.createElement("tr");
-          tr.innerHTML = `<td>${scen}</td><td>${ctrl}</td><td>${vals.mean_waiting_time_s}</td><td>${vals.mean_queue_length}</td><td>${vals.total_throughput}</td>`;
-          baseBody.appendChild(tr);
-        }
+    // M7.2 Before/After comparison vs fixed-time from M5 experiments (fallback to baseline_comparison)
+    const m5 = simMetrics.m5_experiments;
+    const baBody = document.querySelector("#before-after-table tbody");
+    if (baBody && m5 && m5.comparison) {
+      baBody.innerHTML = "";
+      for (const [scen, ctrls] of Object.entries(m5.comparison)) {
+        const fw = ctrls.fixed_time?.mean_waiting_time_s?.mean ?? 0;
+        const aw = ctrls.adaptive?.mean_waiting_time_s?.mean ?? 0;
+        const red = fw > 0 ? (((fw - aw) / fw) * 100).toFixed(1) + "%" : "-";
+        const fe = ctrls.fixed_time?.emergency_delay_s?.mean ?? 0;
+        const ae = ctrls.adaptive?.emergency_delay_s?.mean ?? 0;
+        const emgText = (fe > 0 || ae > 0) ? `${fe.toFixed(2)}s -> ${ae.toFixed(2)}s` : "N/A";
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${scen}</td><td>${fw.toFixed(2)}</td><td>${aw.toFixed(2)}</td><td><strong>-${red}</strong></td><td>${emgText}</td>`;
+        baBody.appendChild(tr);
       }
     }
 

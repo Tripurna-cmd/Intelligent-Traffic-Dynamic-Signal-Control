@@ -49,6 +49,10 @@ app.include_router(bridge.router,     prefix="/api/bridge",     tags=["Detection
 if FRONTEND_DIR.exists() and (FRONTEND_DIR / "index.html").exists():
     app.mount("/dashboard", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="dashboard")
 
+PLOTS_DIR = PROJECT_ROOT / "evaluation" / "plots"
+if PLOTS_DIR.exists():
+    app.mount("/plots", StaticFiles(directory=str(PLOTS_DIR)), name="plots")
+
 
 @app.get("/", tags=["Root"])
 def home():

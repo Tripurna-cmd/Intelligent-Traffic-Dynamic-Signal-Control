@@ -3,14 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SignalX — Traffic Control & Detection Dashboard</title>
+  <title>SignalX — Traffic Control &amp; Detection Dashboard</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="disclaimer-banner">
+    <strong>SIMULATION STUDY ONLY — NOT FIELD-DEPLOYED:</strong>
+    All signal timings, traffic volumes, and vehicle counts are evaluated in SUMO/TraCI &amp; offline video simulation.
+  </div>
+
   <header class="topbar">
     <div>
-      <h1>SignalX Dashboard</h1>
-      <p class="subtitle">Intelligent Dynamic Traffic Signal Control (M1 SUMO + M2 YOLO/ByteTrack)</p>
+      <h1>SignalX Dashboard (AIML-C09)</h1>
+      <p class="subtitle">Intelligent Dynamic Traffic Signal Control (M1–M7: SUMO/TraCI, YOLOv8+ByteTrack, Adaptive+Priority+DQN)</p>
     </div>
     <div id="health-badges" class="badges">
       <span class="badge" id="badge-sim">SUMO: checking...</span>
@@ -19,7 +24,7 @@
   </header>
 
   <main class="grid">
-    <!-- Four-way Intersection & Signal State -->
+    <!-- M7.1 Live Four-Way Intersection & Signal Phase -->
     <section class="card">
       <div class="card-head">
         <h2>Four-Way Intersection &amp; Signal Phase</h2>
@@ -59,6 +64,8 @@
           <option value="fixed_time">Fixed-Time</option>
           <option value="actuated">Actuated</option>
           <option value="max_pressure">Max-Pressure</option>
+          <option value="adaptive">Adaptive + Priority (M4)</option>
+          <option value="dqn">PressLight DQN (M4 RL)</option>
         </select>
         <button onclick="switchController()">Set Controller</button>
         <button onclick="advanceSignal(5)">Advance +5s</button>
@@ -66,10 +73,10 @@
       </div>
     </section>
 
-    <!-- Simulation Controls & Metrics -->
+    <!-- M7.1 & M7.3 Simulation Controls & Metrics -->
     <section class="card">
       <div class="card-head">
-        <h2>M1 Simulation Status &amp; Metrics</h2>
+        <h2>Simulation Status &amp; Live Metrics</h2>
         <span id="sim-status-pill" class="pill">IDLE</span>
       </div>
       <div class="controls-row">
@@ -77,6 +84,8 @@
           <option value="off_peak">Off-Peak (~400 veh/h)</option>
           <option value="peak">Peak (~1200 veh/h)</option>
           <option value="asymmetric">Asymmetric (~800 veh/h)</option>
+          <option value="emergency_priority">Emergency Priority (M4/M5)</option>
+          <option value="oversaturated">Oversaturated Stress (~2600 veh/h)</option>
         </select>
         <input id="sim-steps" type="number" min="10" max="3600" value="300" style="width:85px" />
         <button class="primary" onclick="startSimulation()">Start Sim</button>
@@ -91,21 +100,28 @@
         <div class="metric-tile"><span>Mean Speed (m/s)</span><strong id="m-speed">0.0</strong></div>
         <div class="metric-tile"><span>Throughput</span><strong id="m-tp">0</strong></div>
       </div>
-      <h3>Baseline Comparison (3×3 SUMO)</h3>
+
+      <h3>M7.2 Before / After Comparison vs Fixed-Time (M5 Multi-Seed)</h3>
       <div class="table-wrap">
-        <table id="baseline-table">
+        <table id="before-after-table">
           <thead>
-            <tr><th>Scenario</th><th>Controller</th><th>Wait (s)</th><th>Queue</th><th>Throughput</th></tr>
+            <tr>
+              <th>Scenario</th>
+              <th>Fixed Wait (s)</th>
+              <th>Adaptive Wait (s)</th>
+              <th>Wait Reduction</th>
+              <th>Emergency Delay (Fixed → Adaptive)</th>
+            </tr>
           </thead>
           <tbody></tbody>
         </table>
       </div>
     </section>
 
-    <!-- M2 Detection & Density Status -->
+    <!-- M7.1 M2 Detection & Density Status -->
     <section class="card full-width">
       <div class="card-head">
-        <h2>M2 Vehicle Detection, Tracking &amp; Density</h2>
+        <h2>M2/M3 Vehicle Detection, ByteTrack &amp; Density</h2>
         <span id="det-status-pill" class="pill">Checking...</span>
       </div>
       <div class="controls-row">
@@ -134,6 +150,19 @@
           </thead>
           <tbody></tbody>
         </table>
+      </div>
+    </section>
+
+    <!-- M7.3 Experiment Figures -->
+    <section class="card full-width">
+      <div class="card-head">
+        <h2>M5 &amp; M6 Evaluation Figures</h2>
+        <span class="pill">Reproducible SUMO Benchmarks</span>
+      </div>
+      <div class="plots-grid">
+        <figure><img src="/plots/m5_waiting_time_comparison.png" alt="M5 Waiting Time Comparison" /><figcaption>M5.1–5.3 Controller Comparison (Mean ± Std)</figcaption></figure>
+        <figure><img src="/plots/m5_priority_ablation.png" alt="M5 Priority Ablation" /><figcaption>M5.5 Emergency Priority Ablation</figcaption></figure>
+        <figure><img src="/plots/m6_fairness_vs_efficiency.png" alt="M6 Fairness vs Efficiency" /><figcaption>M6.3 Fairness vs Efficiency &amp; M6.4 Saturation</figcaption></figure>
       </div>
     </section>
   </main>

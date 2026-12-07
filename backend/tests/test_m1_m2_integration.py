@@ -234,6 +234,25 @@ class TestM1M2IntegrationAndAPI(unittest.TestCase):
 
         r = client.get("/api/simulation/metrics")
         self.assertEqual(r.status_code, 200)
+        sim_metrics = r.json()
+        self.assertIn("m5_experiments", sim_metrics)
+        self.assertIn("m6_robustness", sim_metrics)
+        self.assertIsNotNone(sim_metrics["m5_experiments"])
+        self.assertIsNotNone(sim_metrics["m6_robustness"])
+        self.assertIn("detection_evaluation", sim_metrics)
+
+        r = client.get("/dashboard/")
+        self.assertEqual(r.status_code, 200)
+        self.assertIn("SIMULATION STUDY ONLY", r.text)
+        self.assertIn("/plots/m5_waiting_time_comparison.png", r.text)
+
+        r = client.get("/plots/m5_waiting_time_comparison.png")
+        self.assertEqual(r.status_code, 200)
+
+        for ctrl in ("adaptive", "dqn"):
+            r = client.get(f"/api/signals/{ctrl}/state")
+            self.assertEqual(r.status_code, 200)
+            self.assertEqual(r.json()["controller"], ctrl)
 
         r = client.get("/api/detection/status")
         self.assertEqual(r.status_code, 200)
