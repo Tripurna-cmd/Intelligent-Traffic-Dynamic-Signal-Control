@@ -48,9 +48,9 @@ Fixed-time traffic signal plans suffer from high vehicle idling under fluctuatin
   5. `oversaturated` (~2600 veh/h exceeding junction saturation capacity)
 
 ### 2.2 Computer Vision & Density Pipeline (M2)
-- **Detector (`backend/app/services/detection/detector.py`):** Ultralytics `YOLOv8n` (`yolov8n.pt`) filtering COCO classes `2: car`, `3: motorcycle`, `5: bus`, `7: truck`.
-- **Tracker (`backend/app/services/detection/tracker.py`):** ByteTrack-style 6D constant-velocity Kalman filter (`[cx, cy, w, h, vx, vy]`) with two-stage Hungarian IoU association (high-confidence first, then low-confidence occlusion recovery) plus coasting across brief missed frames and duplicate-free lane/approach counting via configurable polygonal/rectangular ROIs.
-- **Density Estimator (`backend/app/services/detection/density.py`):** Computes per-approach vehicle counts, physical-scale density estimates (veh/100 m over configured approach length), queue approximations, and thresholded density categories (`LOW`, `MEDIUM`, `HIGH`, `VERY HIGH`).
+- **Detector (`backend/app/services/detection/vehicle_detector.py`):** Ultralytics `YOLOv8n` (`yolov8n.pt`) filtering COCO classes `2: car`, `3: motorcycle`, `5: bus`, `7: truck`.
+- **Tracker (`backend/app/services/tracking/vehicle_tracker.py`):** ByteTrack-style 6D constant-velocity Kalman filter (`[cx, cy, w, h, vx, vy]`) with two-stage Hungarian IoU association (high-confidence first, then low-confidence occlusion recovery) plus coasting across brief missed frames and duplicate-free lane/approach counting via configurable polygonal/rectangular ROIs.
+- **Density Estimator (`backend/app/services/density/density_estimator.py`):** Computes per-approach vehicle counts, physical-scale density estimates (veh/100 m over configured approach length), queue approximations, and thresholded density categories (`LOW`, `MEDIUM`, `HIGH`, `VERY HIGH`).
 - **Noise & Evaluation (`noise_model.py`, `evaluator.py`):** Models configurable missed detections, false positives, and counting perturbations (`none`, `low`, `medium`, `high`) without crashing the downstream bridge; evaluates mAP@50, mAP@50:95, Precision, Recall, and Counting MAE/RMSE whenever ground-truth labels are supplied.
 
 ### 2.3 Closed-Loop Integration Bridge (M3)

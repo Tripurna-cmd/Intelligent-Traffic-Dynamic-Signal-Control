@@ -13,7 +13,8 @@ numpy
 # --- Computer Vision (Week 2) ---
 ultralytics
 opencv-python
-# --- Data and evaluation ---
+# --- Data, RL and evaluation ---
+torch
 pandas
 matplotlib
 scipy

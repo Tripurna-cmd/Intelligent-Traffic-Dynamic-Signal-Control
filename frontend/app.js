@@ -70,12 +70,13 @@ async function refreshAll() {
       for (const [scen, ctrls] of Object.entries(m5.comparison)) {
         const fw = ctrls.fixed_time?.mean_waiting_time_s?.mean ?? 0;
         const aw = ctrls.adaptive?.mean_waiting_time_s?.mean ?? 0;
-        const red = fw > 0 ? (((fw - aw) / fw) * 100).toFixed(1) + "%" : "-";
+        const pct = fw > 0 ? ((fw - aw) / fw) * 100 : null;
+        const redText = pct === null ? "-" : (pct >= 0 ? `-${pct.toFixed(1)}%` : `+${Math.abs(pct).toFixed(1)}%`);
         const fe = ctrls.fixed_time?.emergency_delay_s?.mean ?? 0;
         const ae = ctrls.adaptive?.emergency_delay_s?.mean ?? 0;
         const emgText = (fe > 0 || ae > 0) ? `${fe.toFixed(2)}s -> ${ae.toFixed(2)}s` : "N/A";
         const tr = document.createElement("tr");
-        tr.innerHTML = `<td>${scen}</td><td>${fw.toFixed(2)}</td><td>${aw.toFixed(2)}</td><td><strong>-${red}</strong></td><td>${emgText}</td>`;
+        tr.innerHTML = `<td>${scen}</td><td>${fw.toFixed(2)}</td><td>${aw.toFixed(2)}</td><td><strong>${redText}</strong></td><td>${emgText}</td>`;
         baBody.appendChild(tr);
       }
     }
