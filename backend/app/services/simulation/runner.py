@@ -68,6 +68,7 @@ SCENARIO_CONFIGS: Dict[str, Path] = {
     "peak": SCENARIOS_DIR / "intersection" / "configuration" / "peak.sumocfg",
     "asymmetric": SCENARIOS_DIR / "intersection" / "configuration" / "asymmetric.sumocfg",
     "emergency_priority": SCENARIOS_DIR / "intersection" / "configuration" / "emergency_priority.sumocfg",
+    "oversaturated": SCENARIOS_DIR / "intersection" / "configuration" / "oversaturated.sumocfg",
 }
 
 JUNCTION_ID = "C"

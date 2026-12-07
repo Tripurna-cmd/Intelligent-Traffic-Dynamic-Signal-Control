@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SignalX - Scenario E: Oversaturated Flow Failure-Case Demand (M6.4)
+  ===================================================================
+  Assumptions (synthetic stress-test demand, seed=42, duration=3600s):
+    - Total arrival volume ~2600 veh/h exceeding single-junction saturation
+      capacity to study queue spillback, fairness degradation, and saturation limits.
+-->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+
+    <vType id="passenger" accel="2.6" decel="4.5" sigma="0.5" length="4.5"
+           minGap="2.5" maxSpeed="13.89" guiShape="passenger" color="0.80,0.80,0.80"/>
+    <vType id="bus" accel="1.2" decel="4.0" sigma="0.3" length="12.0"
+           minGap="3.0" maxSpeed="11.11" guiShape="bus" color="0.20,0.50,0.80"/>
+    <vType id="truck" accel="1.0" decel="3.5" sigma="0.4" length="10.0"
+           minGap="3.0" maxSpeed="11.11" guiShape="truck" color="0.60,0.30,0.10"/>
+    <vType id="motorcycle" accel="3.0" decel="5.0" sigma="0.6" length="2.2"
+           minGap="1.5" maxSpeed="16.67" guiShape="moped" color="0.90,0.60,0.10"/>
+
+    <route id="N_S" edges="NC CS"/>
+    <route id="N_E" edges="NC CE"/>
+    <route id="N_W" edges="NC CW"/>
+    <route id="S_N" edges="SC CN"/>
+    <route id="S_E" edges="SC CE"/>
+    <route id="S_W" edges="SC CW"/>
+    <route id="E_N" edges="EC CN"/>
+    <route id="E_S" edges="EC CS"/>
+    <route id="E_W" edges="EC CW"/>
+    <route id="W_N" edges="WC CN"/>
+    <route id="W_S" edges="WC CS"/>
+    <route id="W_E" edges="WC CE"/>
+
+    <flow id="f_NS_car" route="N_S" type="passenger" begin="0" end="3600" vehsPerHour="360" departLane="best" departSpeed="max"/>
+    <flow id="f_NE_car" route="N_E" type="passenger" begin="0" end="3600" vehsPerHour="180" departLane="best" departSpeed="max"/>
+    <flow id="f_NW_car" route="N_W" type="passenger" begin="0" end="3600" vehsPerHour="120" departLane="best" departSpeed="max"/>
+    <flow id="f_NS_trk" route="N_S" type="truck" begin="0" end="3600" vehsPerHour="40" departLane="best" departSpeed="max"/>
+
+    <flow id="f_SN_car" route="S_N" type="passenger" begin="0" end="3600" vehsPerHour="320" departLane="best" departSpeed="max"/>
+    <flow id="f_SE_car" route="S_E" type="passenger" begin="0" end="3600" vehsPerHour="150" departLane="best" departSpeed="max"/>
+    <flow id="f_SW_car" route="S_W" type="passenger" begin="0" end="3600" vehsPerHour="110" departLane="best" departSpeed="max"/>
+    <flow id="f_SN_bus" route="S_N" type="bus" begin="0" end="3600" vehsPerHour="30" departLane="best" departSpeed="max"/>
+
+    <flow id="f_EW_car" route="E_W" type="passenger" begin="0" end="3600" vehsPerHour="360" departLane="best" departSpeed="max"/>
+    <flow id="f_EN_car" route="E_N" type="passenger" begin="0" end="3600" vehsPerHour="160" departLane="best" departSpeed="max"/>
+    <flow id="f_ES_car" route="E_S" type="passenger" begin="0" end="3600" vehsPerHour="120" departLane="best" departSpeed="max"/>
+    <flow id="f_EW_trk" route="E_W" type="truck" begin="0" end="3600" vehsPerHour="40" departLane="best" departSpeed="max"/>
+
+    <flow id="f_WE_car" route="W_E" type="passenger" begin="0" end="3600" vehsPerHour="340" departLane="best" departSpeed="max"/>
+    <flow id="f_WN_car" route="W_N" type="passenger" begin="0" end="3600" vehsPerHour="140" departLane="best" departSpeed="max"/>
+    <flow id="f_WS_car" route="W_S" type="passenger" begin="0" end="3600" vehsPerHour="110" departLane="best" departSpeed="max"/>
+    <flow id="f_WE_bus" route="W_E" type="bus" begin="0" end="3600" vehsPerHour="30" departLane="best" departSpeed="max"/>
+
+</routes>

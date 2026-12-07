@@ -35,13 +35,13 @@ def main():
     )
     parser.add_argument(
         "--scenario",
-        choices=["off_peak", "peak", "asymmetric"],
+        choices=["off_peak", "peak", "asymmetric", "emergency_priority", "oversaturated"],
         default="off_peak",
         help="Traffic demand scenario (default: off_peak)"
     )
     parser.add_argument(
         "--controller",
-        choices=["fixed_time", "actuated", "max_pressure"],
+        choices=["fixed_time", "actuated", "max_pressure", "adaptive", "dqn"],
         default="fixed_time",
         help="Signal control algorithm (default: fixed_time)"
     )

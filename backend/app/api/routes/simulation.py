@@ -79,6 +79,9 @@ def _format_results(results, saved: dict) -> dict:
         "total_vehicles_inserted": results.total_vehicles_inserted,
         "total_throughput": results.total_throughput,
         "mean_waiting_time_s": results.mean_waiting_time_s,
+        "p95_waiting_time_s": results.p95_waiting_time_s,
+        "mean_emergency_wait_s": results.mean_emergency_wait_s,
+        "emergency_vehicles_count": results.emergency_vehicles_count,
         "mean_travel_time_s": results.mean_travel_time_s,
         "mean_queue_length": results.mean_queue_length,
         "mean_speed_ms": results.mean_speed_ms,
@@ -132,8 +135,8 @@ def simulation_status():
         "sumo_home": sumo_home or "NOT SET",
         "traci_available": TRACI_AVAILABLE,
         "simulation_mode": "SUMO+TraCI" if TRACI_AVAILABLE else "STUB",
-        "available_scenarios": ["off_peak", "peak", "asymmetric"],
-        "available_controllers": ["fixed_time", "actuated", "max_pressure"],
+        "available_scenarios": ["off_peak", "peak", "asymmetric", "emergency_priority", "oversaturated"],
+        "available_controllers": ["fixed_time", "actuated", "max_pressure", "adaptive", "dqn"],
         "installation_guidance": guidance,
         "network_files_ready": (
             PROJECT_ROOT / "data" / "scenarios" / "intersection" / "network" / "four_arm.net.xml"
@@ -293,10 +296,10 @@ def list_controllers():
 
 @router.post("/run")
 def run_simulation(
-    scenario: Literal["off_peak", "peak", "asymmetric"] = Query(
+    scenario: Literal["off_peak", "peak", "asymmetric", "emergency_priority", "oversaturated"] = Query(
         "off_peak", description="Traffic demand scenario"
     ),
-    controller: Literal["fixed_time", "actuated", "max_pressure"] = Query(
+    controller: Literal["fixed_time", "actuated", "max_pressure", "adaptive", "dqn"] = Query(
         "fixed_time", description="Signal control algorithm"
     ),
     max_steps: int = Query(
