@@ -67,6 +67,12 @@ class NoiseConfig(BaseModel):
     false_detection_rate: float = Field(0.0, ge=0.0, le=10.0)
 
 
+class IntegratedRunRequest(BaseModel):
+    scenario: Literal["off_peak", "peak", "asymmetric"] = "asymmetric"
+    max_steps: int = Field(default=120, ge=10, le=1800)
+    seed: Optional[int] = Field(default=42, ge=0)
+
+
 @router.get("/status")
 def bridge_status():
     return _bridge.get_status()
@@ -166,3 +172,16 @@ def get_approach_map():
         "approach_to_edge": _bridge.approach_map,
         "description": "Maps North/South/East/West approaches to SUMO inbound edges NC/SC/EC/WC.",
     }
+
+
+@router.post("/run_integrated")
+def run_integrated_bridge(body: IntegratedRunRequest):
+    """Run a closed-loop SUMO simulation driven by M2 bridge StructuredTrafficState."""
+    try:
+        return _bridge.run_sumo_with_bridge(
+            scenario=body.scenario,
+            max_steps=body.max_steps,
+            seed=body.seed,
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Integrated run error: {exc}")

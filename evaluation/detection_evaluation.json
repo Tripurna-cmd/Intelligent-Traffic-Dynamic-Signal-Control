@@ -1,0 +1,86 @@
+{
+  "real_dataset_status": {
+    "available": false,
+    "path": "C:\\Users\\ADMIN\\Desktop\\SignalX\\data\\videos",
+    "label_files_found": 0,
+    "video_files_found": 0,
+    "required_formats": [
+      "YOLO TXT: <frame>.txt with 'class_id cx cy w h' normalized [0..1]",
+      "COCO JSON / UA-DETRAC XML converted to BoxAnnotation"
+    ]
+  },
+  "yolo_bus_check": {
+    "image": "bus.jpg",
+    "model_loaded": true,
+    "detections_found": 1,
+    "classes_detected": [
+      "bus"
+    ]
+  },
+  "synthesized_video_probe": {
+    "source_type": "synthesized_bus_mp4_probe",
+    "frames_processed": 10,
+    "total_unique_tracked": 1,
+    "cumulative_approach_counts": {
+      "North": 1,
+      "South": 0,
+      "East": 0,
+      "West": 0
+    },
+    "per_frame_north_counts": [
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "noise_counting_ablation": {
+    "none": {
+      "mae": 0.0,
+      "rmse": 0.0,
+      "mean_error": 0.0,
+      "total_abs_error": 0.0
+    },
+    "low": {
+      "mae": 0.52,
+      "rmse": 0.8485,
+      "mean_error": -0.2,
+      "total_abs_error": 26.0
+    },
+    "medium": {
+      "mae": 1.66,
+      "rmse": 2.0248,
+      "mean_error": -0.22,
+      "total_abs_error": 83.0
+    },
+    "high": {
+      "mae": 2.42,
+      "rmse": 3.1209,
+      "mean_error": -1.02,
+      "total_abs_error": 121.0
+    }
+  },
+  "real_benchmark_map_status": {
+    "precision_at_50": 0.0,
+    "recall_at_50": 0.0,
+    "f1_at_50": 0.0,
+    "map50": 0.0,
+    "map50_95": 0.0,
+    "per_class_ap50": {},
+    "true_positives_50": 0,
+    "false_positives_50": 0,
+    "false_negatives_50": 0,
+    "counting_mae": 0.0,
+    "counting_rmse": 0.0,
+    "mean_counting_error": 0.0,
+    "frames_evaluated": 0,
+    "ground_truth_available": false,
+    "note": "No ground-truth annotations provided; mAP/Precision/Recall require labelled annotations (YOLO TXT or COCO JSON)."
+  }
+}

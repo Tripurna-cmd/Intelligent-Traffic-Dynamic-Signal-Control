@@ -253,6 +253,12 @@ class TestM1M2IntegrationAndAPI(unittest.TestCase):
         r = client.get("/api/detection/results")
         self.assertEqual(r.status_code, 200)
 
+        r = client.post("/api/bridge/run_integrated", json={"scenario": "asymmetric", "max_steps": 60, "seed": 42})
+        self.assertEqual(r.status_code, 200)
+        body = r.json()
+        self.assertGreaterEqual(body["steps_executed"], 30)
+        self.assertIn("final_phase", body)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

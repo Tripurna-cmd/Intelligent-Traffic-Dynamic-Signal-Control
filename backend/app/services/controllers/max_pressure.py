@@ -191,6 +191,59 @@ class MaxPressureController:
             self._last_green_duration = self._timer
             self._transition(PHASE_EW_YELLOW)
 
+    def step_with_traffic_state(self, sim_step: int, traffic_state) -> None:
+        """
+        Advance controller using an external `StructuredTrafficState` (from M2
+        detection/density/noise pipeline) instead of querying TraCI directly.
+        """
+        self._total = sim_step
+        self._timer += 1
+
+        per_app = getattr(traffic_state, "per_approach", {}) or {}
+        ns_q = sum(
+            float(getattr(per_app.get(a), "queue_approx", 0) or 0)
+            for a in ("North", "South")
+            if a in per_app
+        )
+        ew_q = sum(
+            float(getattr(per_app.get(a), "queue_approx", 0) or 0)
+            for a in ("East", "West")
+            if a in per_app
+        )
+        if self.use_downstream and _is_traci_connected():
+            ns_dn = sum(self._edge_occupancy(dn) for _, dn in NS_MOVEMENTS)
+            ew_dn = sum(self._edge_occupancy(dn) for _, dn in EW_MOVEMENTS)
+            ns_p = max(0.0, ns_q - ns_dn)
+            ew_p = max(0.0, ew_q - ew_dn)
+        else:
+            ns_p, ew_p = ns_q, ew_q
+
+        if self._phase in (PHASE_NS_GREEN, PHASE_EW_GREEN):
+            if self._timer >= self.max_green:
+                opp_q = ew_q if self._phase == PHASE_NS_GREEN else ns_q
+                if opp_q > 0 or not _is_traci_connected():
+                    self._last_green_duration = self._timer
+                    self._transition(PHASE_NS_YELLOW if self._phase == PHASE_NS_GREEN else PHASE_EW_YELLOW)
+                    return
+
+            if self._timer >= self.min_green and self._timer % self.control_interval == 0:
+                self._last_ns_pressure = ns_p
+                self._last_ew_pressure = ew_p
+                if self._phase == PHASE_NS_GREEN and ew_p > ns_p:
+                    self._last_green_duration = self._timer
+                    self._transition(PHASE_NS_YELLOW)
+                elif self._phase == PHASE_EW_GREEN and ns_p > ew_p:
+                    self._last_green_duration = self._timer
+                    self._transition(PHASE_EW_YELLOW)
+        elif self._phase == PHASE_NS_YELLOW and self._timer >= self.yellow_time:
+            self._transition(PHASE_ALL_RED_1)
+        elif self._phase == PHASE_ALL_RED_1 and self._timer >= self.all_red_time:
+            self._transition(PHASE_EW_GREEN)
+        elif self._phase == PHASE_EW_YELLOW and self._timer >= self.yellow_time:
+            self._transition(PHASE_ALL_RED_2)
+        elif self._phase == PHASE_ALL_RED_2 and self._timer >= self.all_red_time:
+            self._transition(PHASE_NS_GREEN)
+
     def _transition(self, new_phase: int) -> None:
         self._phase = new_phase
         self._timer = 0

@@ -12,7 +12,7 @@ Command executed:
 .\venv\Scripts\python.exe -m unittest discover -s backend/tests -p "test_*.py" -v
 ```
 
-**Result:** `Ran 81 tests in 41.215s — OK` (0 failures, 0 errors, 0 skipped).
+**Result:** `Ran 81 tests in 47.985s — OK` (0 failures, 0 errors, 0 skipped).
 
 ### Breakdown by Suite
 | Test File | Scope Covered | Result |
@@ -55,7 +55,11 @@ Command executed:
   - `POST /api/simulation/start` -> `200 OK` (`status="started"`)
   - `POST /api/simulation/stop` -> `200 OK` (`status="stopping"`)
   - `POST /api/detection/video` (5-frame `.avi`, `noise_level="low"`) -> `200 OK`, `frames_processed=5`, `total_unique_tracked=1`
+  - `POST /api/bridge/run_integrated` (`asymmetric`, 60 steps, closed-loop `StructuredTrafficState` -> `MaxPressureController` via TraCI) -> `200 OK`
   - `GET /health`, `GET /dashboard/`, `GET /api/simulation/status`, `GET /api/simulation/metrics`, `GET /api/detection/status`, `GET /api/detection/results`, `GET /api/density/current`, `POST /api/bridge/process` -> all `200 OK`; `POST /api/detection/video` with missing file -> `404 Not Found`.
+- **M2 Evaluation Script (`evaluation/evaluate_detection.py` -> `evaluation/detection_evaluation.json`):**
+  - `YOLOv8n bus.jpg`: `1` detection (`['bus']`); synthesized 10-frame MP4 probe: `1` unique tracked vehicle.
+  - Noise-level counting MAE ablation across 50 synthetic ground-truth frames: `none` MAE=`0.000`, `low` MAE=`0.520`, `medium` MAE=`1.660`, `high` MAE=`2.420`.
 
 ---
 

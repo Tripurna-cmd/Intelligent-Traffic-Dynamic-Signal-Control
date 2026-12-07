@@ -31,8 +31,11 @@
 # Single simulation with SUMO-GUI
 .\venv\Scripts\python.exe run_simulation.py --scenario asymmetric --controller max_pressure --gui
 
-# Full 3 scenarios x 3 controllers benchmark
+# Full 3 scenarios x 3 controllers benchmark (M1)
 .\venv\Scripts\python.exe evaluation/compare_baselines.py
+
+# M2 Detection, Tracking & Noise Evaluation
+.\venv\Scripts\python.exe evaluation/evaluate_detection.py
 ```
 
 ### B. Run FastAPI Backend & Dashboard
@@ -47,7 +50,7 @@
 - `GET /api/simulation/status`, `POST /api/simulation/start`, `POST /api/simulation/stop`, `GET /api/simulation/metrics`, `POST /api/simulation/run`
 - `GET /api/detection/status`, `POST /api/detection/video`, `GET /api/detection/results`
 - `GET /api/density/current`, `POST /api/density/estimate`
-- `GET /api/bridge/status`, `POST /api/bridge/process`, `GET /api/bridge/observation`, `POST /api/bridge/configure_noise`
+- `GET /api/bridge/status`, `POST /api/bridge/process`, `GET /api/bridge/observation`, `POST /api/bridge/configure_noise`, `POST /api/bridge/run_integrated`
 
 ### D. Run Automated Tests
 ```powershell

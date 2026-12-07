@@ -120,16 +120,28 @@ async function startSimulation() {
   const scenario = document.getElementById("scenario-select").value;
   const controller = document.getElementById("ctrl-select").value;
   const max_steps = Number(document.getElementById("sim-steps").value) || 300;
-  await fetchJson("/api/simulation/start", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ scenario, controller, max_steps, log_every: 10, gui: false }),
-  });
+  const fb = document.getElementById("sim-feedback");
+  try {
+    await fetchJson("/api/simulation/start", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ scenario, controller, max_steps, log_every: 10, gui: false }),
+    });
+    fb.textContent = `Started ${scenario} with ${controller} (${max_steps} steps).`;
+  } catch (err) {
+    fb.textContent = `Simulation error: ${err.message}`;
+  }
   refreshAll();
 }
 
 async function stopSimulation() {
-  await fetchJson("/api/simulation/stop", { method: "POST" });
+  const fb = document.getElementById("sim-feedback");
+  try {
+    const res = await fetchJson("/api/simulation/stop", { method: "POST" });
+    fb.textContent = res.message || "Stop requested.";
+  } catch (err) {
+    fb.textContent = `Stop error: ${err.message}`;
+  }
   refreshAll();
 }
 

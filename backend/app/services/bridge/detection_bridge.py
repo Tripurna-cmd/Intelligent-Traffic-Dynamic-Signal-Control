@@ -346,6 +346,83 @@ class DetectionSimulationBridge:
             },
         }
 
+    def run_sumo_with_bridge(
+        self,
+        scenario: str = "asymmetric",
+        max_steps: int = 180,
+        seed: Optional[int] = 42,
+    ) -> Dict[str, Any]:
+        """
+        Execute an integrated closed-loop SUMO simulation where TraCI edge
+        counts pass through `DetectionNoiseModel` + `DensityEstimator` to build
+        `StructuredTrafficState`, which directly drives `MaxPressureController`.
+        """
+        from backend.app.services.controllers.max_pressure import MaxPressureController
+        from backend.app.services.simulation.runner import SCENARIO_CONFIGS
+
+        if scenario not in SCENARIO_CONFIGS:
+            raise ValueError(f"Unknown scenario '{scenario}'")
+
+        ctrl = MaxPressureController(tl_id="C")
+        if not TRACI_AVAILABLE:
+            ctrl.on_simulation_start()
+            for step in range(1, min(max_steps, 30) + 1):
+                cyc = self.process_manual_counts(
+                    {"North": 5, "South": 2, "East": 1, "West": 1},
+                    frame_index=step,
+                    sim_time_s=float(step),
+                )
+                ctrl.step_with_traffic_state(step, cyc.structured_state)
+            return {
+                "mode": "STUB",
+                "scenario": scenario,
+                "steps_executed": min(max_steps, 30),
+                "total_throughput": 0,
+                "final_phase": ctrl.get_current_state()["phase_name"],
+            }
+
+        import os
+        cfg_path = SCENARIO_CONFIGS[scenario]
+        sumo_bin = "sumo"
+        sumo_home = os.environ.get("SUMO_HOME", "")
+        if sumo_home:
+            cand = Path(sumo_home) / "bin" / "sumo.exe"
+            if cand.exists():
+                sumo_bin = str(cand)
+
+        cmd = [sumo_bin, "-c", str(cfg_path), "--no-step-log", "true"]
+        if seed is not None:
+            cmd.extend(["--seed", str(seed)])
+
+        throughput = 0
+        steps_executed = 0
+        try:
+            traci.start(cmd)
+            ctrl.on_simulation_start()
+            while steps_executed < max_steps:
+                traci.simulationStep()
+                steps_executed += 1
+                sim_time = float(traci.simulation.getTime())
+                throughput += int(traci.simulation.getArrivedNumber())
+                cycle = self.process_simulation_step(sim_time_s=sim_time, frame_index=steps_executed)
+                ctrl.step_with_traffic_state(steps_executed, cycle.structured_state)
+        finally:
+            try:
+                if traci.isLoaded():
+                    traci.close()
+            except Exception:
+                pass
+
+        return {
+            "mode": "SUMO+TraCI+Bridge",
+            "scenario": scenario,
+            "steps_executed": steps_executed,
+            "total_throughput": throughput,
+            "noise_level": self.noise_model.level,
+            "final_phase": ctrl.get_current_state()["phase_name"],
+            "latest_state": self._latest_structured_state.model_dump() if self._latest_structured_state else None,
+        }
+
     def _process_counts(
         self,
         raw_counts: Dict[str, Any],
