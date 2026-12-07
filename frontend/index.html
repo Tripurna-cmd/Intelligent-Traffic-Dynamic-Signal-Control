@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SignalX — Traffic Control & Detection Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>SignalX Dashboard</h1>
+      <p class="subtitle">Intelligent Dynamic Traffic Signal Control (M1 SUMO + M2 YOLO/ByteTrack)</p>
+    </div>
+    <div id="health-badges" class="badges">
+      <span class="badge" id="badge-sim">SUMO: checking...</span>
+      <span class="badge" id="badge-yolo">YOLO: checking...</span>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- Four-way Intersection & Signal State -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Four-Way Intersection &amp; Signal Phase</h2>
+        <span id="phase-pill" class="pill">--</span>
+      </div>
+      <div class="intersection">
+        <div class="arm north">
+          <div class="arm-label">NORTH (NC)</div>
+          <div class="light" id="light-North"></div>
+          <div class="stat" id="stat-North">Count: 0 | Density: LOW</div>
+        </div>
+        <div class="middle-row">
+          <div class="arm west">
+            <div class="arm-label">WEST (WC)</div>
+            <div class="light" id="light-West"></div>
+            <div class="stat" id="stat-West">Count: 0 | Density: LOW</div>
+          </div>
+          <div class="junction-box">
+            <strong>Junction C</strong>
+            <span id="ctrl-name">fixed_time</span>
+            <span id="phase-timer">0 s</span>
+          </div>
+          <div class="arm east">
+            <div class="arm-label">EAST (EC)</div>
+            <div class="light" id="light-East"></div>
+            <div class="stat" id="stat-East">Count: 0 | Density: LOW</div>
+          </div>
+        </div>
+        <div class="arm south">
+          <div class="arm-label">SOUTH (SC)</div>
+          <div class="light" id="light-South"></div>
+          <div class="stat" id="stat-South">Count: 0 | Density: LOW</div>
+        </div>
+      </div>
+      <div class="controls-row">
+        <select id="ctrl-select">
+          <option value="fixed_time">Fixed-Time</option>
+          <option value="actuated">Actuated</option>
+          <option value="max_pressure">Max-Pressure</option>
+        </select>
+        <button onclick="switchController()">Set Controller</button>
+        <button onclick="advanceSignal(5)">Advance +5s</button>
+        <button onclick="resetSignal()">Reset</button>
+      </div>
+    </section>
+
+    <!-- Simulation Controls & Metrics -->
+    <section class="card">
+      <div class="card-head">
+        <h2>M1 Simulation Status &amp; Metrics</h2>
+        <span id="sim-status-pill" class="pill">IDLE</span>
+      </div>
+      <div class="controls-row">
+        <select id="scenario-select">
+          <option value="off_peak">Off-Peak (~400 veh/h)</option>
+          <option value="peak">Peak (~1200 veh/h)</option>
+          <option value="asymmetric">Asymmetric (~800 veh/h)</option>
+        </select>
+        <input id="sim-steps" type="number" min="10" max="3600" value="300" style="width:85px" />
+        <button class="primary" onclick="startSimulation()">Start Sim</button>
+        <button class="danger" onclick="stopSimulation()">Stop</button>
+      </div>
+      <div class="metrics-grid" id="sim-metrics-grid">
+        <div class="metric-tile"><span>Step</span><strong id="m-step">0</strong></div>
+        <div class="metric-tile"><span>Active Vehicles</span><strong id="m-veh">0</strong></div>
+        <div class="metric-tile"><span>Mean Wait (s)</span><strong id="m-wait">0.0</strong></div>
+        <div class="metric-tile"><span>Mean Queue</span><strong id="m-queue">0.0</strong></div>
+        <div class="metric-tile"><span>Mean Speed (m/s)</span><strong id="m-speed">0.0</strong></div>
+        <div class="metric-tile"><span>Throughput</span><strong id="m-tp">0</strong></div>
+      </div>
+      <h3>Baseline Comparison (3×3 SUMO)</h3>
+      <div class="table-wrap">
+        <table id="baseline-table">
+          <thead>
+            <tr><th>Scenario</th><th>Controller</th><th>Wait (s)</th><th>Queue</th><th>Throughput</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- M2 Detection & Density Status -->
+    <section class="card full-width">
+      <div class="card-head">
+        <h2>M2 Vehicle Detection, Tracking &amp; Density</h2>
+        <span id="det-status-pill" class="pill">Checking...</span>
+      </div>
+      <div class="controls-row">
+        <input id="video-path" type="text" placeholder="Path to MP4/AVI or '0' for webcam" style="flex:1" />
+        <select id="noise-level">
+          <option value="none">Noise: None</option>
+          <option value="low">Noise: Low</option>
+          <option value="medium">Noise: Medium</option>
+          <option value="high">Noise: High</option>
+        </select>
+        <button class="primary" onclick="runVideoDetection()">Process Video</button>
+      </div>
+      <div id="det-feedback" class="feedback"></div>
+      <div class="table-wrap">
+        <table id="density-table">
+          <thead>
+            <tr>
+              <th>Approach</th>
+              <th>SUMO Edge</th>
+              <th>Vehicle Count</th>
+              <th>Density (veh/100m)</th>
+              <th>Queue Approx</th>
+              <th>Category</th>
+              <th>Confidence</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

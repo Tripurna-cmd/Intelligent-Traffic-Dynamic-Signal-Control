@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SignalX - Four-Arm Intersection Edge File
+  Edges define the road segments (links between nodes).
+
+  Naming convention:
+    NC = North to Centre (inbound)
+    CN = Centre to North (outbound)
+    etc.
+
+  Each approach has 2 inbound lanes and 2 outbound lanes.
+  speed    : 13.89 m/s (~50 km/h, typical urban arterial)
+  numLanes : 2 per direction
+  priority : 12 (urban road)
+-->
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+
+    <!-- North approach: inbound (N to C) and outbound (C to N) -->
+    <edge id="NC" from="N" to="C" numLanes="2" speed="13.89" priority="12"/>
+    <edge id="CN" from="C" to="N" numLanes="2" speed="13.89" priority="12"/>
+
+    <!-- South approach: inbound (S to C) and outbound (C to S) -->
+    <edge id="SC" from="S" to="C" numLanes="2" speed="13.89" priority="12"/>
+    <edge id="CS" from="C" to="S" numLanes="2" speed="13.89" priority="12"/>
+
+    <!-- East approach: inbound (E to C) and outbound (C to E) -->
+    <edge id="EC" from="E" to="C" numLanes="2" speed="13.89" priority="12"/>
+    <edge id="CE" from="C" to="E" numLanes="2" speed="13.89" priority="12"/>
+
+    <!-- West approach: inbound (W to C) and outbound (C to W) -->
+    <edge id="WC" from="W" to="C" numLanes="2" speed="13.89" priority="12"/>
+    <edge id="CW" from="C" to="W" numLanes="2" speed="13.89" priority="12"/>
+
+</edges>

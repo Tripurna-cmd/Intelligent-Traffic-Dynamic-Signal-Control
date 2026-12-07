@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SignalX - Four-Arm Intersection Node File
+  Nodes define the junction positions in the SUMO network.
+
+  Junction layout:
+                 North (N)
+                    |
+       West (W) == C == East (E)
+                    |
+                 South (S)
+
+  Coordinates use a simple Cartesian grid (metres).
+  Centre junction: (0, 0)
+  Approach stubs extend 200 m from centre in each cardinal direction.
+-->
+<nodes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
+
+    <!-- Central controlled junction -->
+    <node id="C"  x="0.00"    y="0.00"    type="traffic_light"/>
+
+    <!-- North approach entry/exit node -->
+    <node id="N"  x="0.00"    y="200.00"  type="priority"/>
+
+    <!-- South approach entry/exit node -->
+    <node id="S"  x="0.00"    y="-200.00" type="priority"/>
+
+    <!-- East approach entry/exit node -->
+    <node id="E"  x="200.00"  y="0.00"    type="priority"/>
+
+    <!-- West approach entry/exit node -->
+    <node id="W"  x="-200.00" y="0.00"    type="priority"/>
+
+</nodes>

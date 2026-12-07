@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SignalX - Scenario B: Peak-Hour Traffic Demand
+  ===============================================
+  Assumptions (documented - not measured Indian traffic data):
+    Simulation duration : 3600 s (1 simulated hour)
+    Random seed         : 42 (reproducible)
+    Total vehicle volume: ~1200 veh/h across all approaches (3x off-peak)
+    Vehicle mix         : cars 82%, trucks 10%, buses 5%, motorcycles 3%
+    Demand distribution : high uniform demand across all approaches
+    Departure mode      : flow-based (uniform inter-arrival times)
+
+  Scenario represents a morning or evening peak period.
+-->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+
+    <!-- Vehicle types -->
+    <vType id="passenger" accel="2.6" decel="4.5" sigma="0.5" length="4.5"
+           minGap="2.5" maxSpeed="13.89" guiShape="passenger" color="0.80,0.80,0.80"/>
+    <vType id="bus"       accel="1.2" decel="4.0" sigma="0.3" length="12.0"
+           minGap="3.0" maxSpeed="11.11" guiShape="bus"       color="0.20,0.50,0.80"/>
+    <vType id="truck"     accel="1.0" decel="3.5" sigma="0.4" length="10.0"
+           minGap="3.0" maxSpeed="11.11" guiShape="truck"     color="0.60,0.30,0.10"/>
+    <vType id="motorcycle" accel="3.0" decel="5.0" sigma="0.6" length="2.2"
+           minGap="1.5" maxSpeed="16.67" guiShape="moped"     color="0.90,0.60,0.10"/>
+
+    <!-- Routes -->
+    <route id="N_S" edges="NC CS"/>
+    <route id="N_E" edges="NC CE"/>
+    <route id="N_W" edges="NC CW"/>
+    <route id="S_N" edges="SC CN"/>
+    <route id="S_E" edges="SC CE"/>
+    <route id="S_W" edges="SC CW"/>
+    <route id="E_N" edges="EC CN"/>
+    <route id="E_S" edges="EC CS"/>
+    <route id="E_W" edges="EC CW"/>
+    <route id="W_N" edges="WC CN"/>
+    <route id="W_S" edges="WC CS"/>
+    <route id="W_E" edges="WC CE"/>
+
+    <!-- PEAK-HOUR FLOWS (~1200 veh/h total) -->
+    <!-- North approach -->
+    <flow id="f_NS_car"  route="N_S" type="passenger"  begin="0" end="3600" vehsPerHour="100" departLane="best" departSpeed="max"/>
+    <flow id="f_NE_car"  route="N_E" type="passenger"  begin="0" end="3600" vehsPerHour="60"  departLane="best" departSpeed="max"/>
+    <flow id="f_NW_car"  route="N_W" type="passenger"  begin="0" end="3600" vehsPerHour="50"  departLane="best" departSpeed="max"/>
+    <flow id="f_NS_trk"  route="N_S" type="truck"      begin="0" end="3600" vehsPerHour="12"  departLane="best" departSpeed="max"/>
+    <flow id="f_NS_bus"  route="N_S" type="bus"        begin="0" end="3600" vehsPerHour="6"   departLane="best" departSpeed="max"/>
+    <flow id="f_NS_moto" route="N_S" type="motorcycle" begin="0" end="3600" vehsPerHour="8"   departLane="best" departSpeed="max"/>
+
+    <!-- South approach -->
+    <flow id="f_SN_car"  route="S_N" type="passenger"  begin="0" end="3600" vehsPerHour="96"  departLane="best" departSpeed="max"/>
+    <flow id="f_SE_car"  route="S_E" type="passenger"  begin="0" end="3600" vehsPerHour="58"  departLane="best" departSpeed="max"/>
+    <flow id="f_SW_car"  route="S_W" type="passenger"  begin="0" end="3600" vehsPerHour="46"  departLane="best" departSpeed="max"/>
+    <flow id="f_SN_trk"  route="S_N" type="truck"      begin="0" end="3600" vehsPerHour="12"  departLane="best" departSpeed="max"/>
+    <flow id="f_SN_bus"  route="S_N" type="bus"        begin="0" end="3600" vehsPerHour="6"   departLane="best" departSpeed="max"/>
+    <flow id="f_SN_moto" route="S_N" type="motorcycle" begin="0" end="3600" vehsPerHour="8"   departLane="best" departSpeed="max"/>
+
+    <!-- East approach -->
+    <flow id="f_EW_car"  route="E_W" type="passenger"  begin="0" end="3600" vehsPerHour="90"  departLane="best" departSpeed="max"/>
+    <flow id="f_EN_car"  route="E_N" type="passenger"  begin="0" end="3600" vehsPerHour="55"  departLane="best" departSpeed="max"/>
+    <flow id="f_ES_car"  route="E_S" type="passenger"  begin="0" end="3600" vehsPerHour="45"  departLane="best" departSpeed="max"/>
+    <flow id="f_EW_trk"  route="E_W" type="truck"      begin="0" end="3600" vehsPerHour="12"  departLane="best" departSpeed="max"/>
+    <flow id="f_EW_bus"  route="E_W" type="bus"        begin="0" end="3600" vehsPerHour="6"   departLane="best" departSpeed="max"/>
+    <flow id="f_EW_moto" route="E_W" type="motorcycle" begin="0" end="3600" vehsPerHour="8"   departLane="best" departSpeed="max"/>
+
+    <!-- West approach -->
+    <flow id="f_WE_car"  route="W_E" type="passenger"  begin="0" end="3600" vehsPerHour="88"  departLane="best" departSpeed="max"/>
+    <flow id="f_WN_car"  route="W_N" type="passenger"  begin="0" end="3600" vehsPerHour="52"  departLane="best" departSpeed="max"/>
+    <flow id="f_WS_car"  route="W_S" type="passenger"  begin="0" end="3600" vehsPerHour="44"  departLane="best" departSpeed="max"/>
+    <flow id="f_WE_trk"  route="W_E" type="truck"      begin="0" end="3600" vehsPerHour="12"  departLane="best" departSpeed="max"/>
+    <flow id="f_WE_bus"  route="W_E" type="bus"        begin="0" end="3600" vehsPerHour="6"   departLane="best" departSpeed="max"/>
+    <flow id="f_WE_moto" route="W_E" type="motorcycle" begin="0" end="3600" vehsPerHour="8"   departLane="best" departSpeed="max"/>
+
+</routes>

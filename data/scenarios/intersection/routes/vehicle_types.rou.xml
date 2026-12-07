@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SignalX — Vehicle Types Definition
+  Defines vehicle classes used across all demand scenarios.
+
+  Parameters follow SUMO defaults for urban traffic:
+    passenger  : standard car
+    bus        : public transit / priority vehicle
+    truck      : heavy goods vehicle
+    motorcycle : two-wheeler
+
+  Emergency vehicles are defined for future priority-management module.
+-->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+
+    <!-- Standard passenger car -->
+    <vType id="passenger"
+           accel="2.6"
+           decel="4.5"
+           sigma="0.5"
+           length="4.5"
+           minGap="2.5"
+           maxSpeed="13.89"
+           guiShape="passenger"
+           color="0.8,0.8,0.8"/>
+
+    <!-- Bus (priority vehicle for future emergency module) -->
+    <vType id="bus"
+           accel="1.2"
+           decel="4.0"
+           sigma="0.3"
+           length="12.0"
+           minGap="3.0"
+           maxSpeed="11.11"
+           guiShape="bus"
+           color="0.2,0.5,0.8"/>
+
+    <!-- Heavy goods vehicle / truck -->
+    <vType id="truck"
+           accel="1.0"
+           decel="3.5"
+           sigma="0.4"
+           length="10.0"
+           minGap="3.0"
+           maxSpeed="11.11"
+           guiShape="truck"
+           color="0.6,0.3,0.1"/>
+
+    <!-- Emergency vehicle — siren + preemption (future module) -->
+    <vType id="emergency"
+           accel="3.0"
+           decel="6.0"
+           sigma="0.1"
+           length="5.5"
+           minGap="2.0"
+           maxSpeed="22.22"
+           guiShape="emergency"
+           color="1.0,0.0,0.0"/>
+
+    <!-- Through routes: all 12 possible OD pairs at a 4-arm intersection -->
+    <!-- North ↔ South (through) -->
+    <route id="N_to_S" edges="NC CS"/>
+    <route id="S_to_N" edges="SC CN"/>
+
+    <!-- North ↔ East -->
+    <route id="N_to_E" edges="NC CE"/>
+    <route id="E_to_N" edges="EC CN"/>
+
+    <!-- North ↔ West -->
+    <route id="N_to_W" edges="NC CW"/>
+    <route id="W_to_N" edges="WC CN"/>
+
+    <!-- South ↔ East -->
+    <route id="S_to_E" edges="SC CE"/>
+    <route id="E_to_S" edges="EC CS"/>
+
+    <!-- South ↔ West -->
+    <route id="S_to_W" edges="SC CW"/>
+    <route id="W_to_S" edges="WC CS"/>
+
+    <!-- East ↔ West (through) -->
+    <route id="E_to_W" edges="EC CW"/>
+    <route id="W_to_E" edges="WC CE"/>
+
+</routes>
