@@ -1,0 +1,110 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+
+\begin{document}
+
+\title{SignalX: Safety-Constrained Adaptive Traffic Signal Control and Emergency Priority Management Using Vision-Driven Simulation}
+
+\author{\IEEEauthorblockN{AIML-C09 Project Team}
+\IEEEauthorblockA{Department of Artificial Intelligence and Machine Learning\\
+Vasireddy Venkatadri Institute of Technology (VVIT)\\
+Guntur, Andhra Pradesh, India}}
+
+\maketitle
+
+\begin{abstract}
+Urban intersections operated with static timing plans incur excessive idling under asymmetric arrivals and impede emergency vehicle response. This paper presents \textbf{SignalX}, an end-to-end simulation prototype integrating real-time computer vision perception (\textbf{YOLOv8n} vehicle detection and \textbf{ByteTrack} Kalman/Hungarian tracking) with a four-approach \textbf{SUMO/TraCI} signalized intersection testbed. We evaluate five controllers---Fixed-Time, Actuated, Max-Pressure, a Density-Proportional Adaptive Controller with Scoped Emergency Priority, and a PressLight-inspired Deep Q-Network (DQN)---across five demand regimes with multi-seed statistical testing. Experimental results across three seeds ($1200\,\text{s}$ per run) demonstrate that our Adaptive+Priority controller significantly reduces mean vehicle waiting time versus Fixed-Time by $66.8\%$ in off-peak ($10.105\,\text{s} \rightarrow 3.355\,\text{s}$, $p=0.00067$), $62.9\%$ in peak ($10.761\,\text{s} \rightarrow 3.994\,\text{s}$, $p=0.00027$), and $57.2\%$ in asymmetric demand ($10.443\,\text{s} \rightarrow 4.470\,\text{s}$, $p=0.00102$), while achieving $0.8135$ Jain's fairness index and lowering emergency vehicle delay by $76.4\%$ ($5.18\,\text{s} \rightarrow 1.22\,\text{s}$) without inflating civilian waiting times.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Adaptive Traffic Signal Control, SUMO, TraCI, YOLOv8, ByteTrack, Emergency Preemption, PressLight DQN
+\end{IEEEkeywords}
+
+\section{Introduction}
+Fixed-time traffic signal plans computed offline~\cite{webster1958traffic} cannot adapt to within-hour demand shifts, directional asymmetry, or urgent emergency passages. Conversely, unconstrained reinforcement learning (RL) policies can starve minor approaches or exhibit out-of-distribution degradation under extreme demand surges~\cite{wei2019survey}.
+
+We design and evaluate \textbf{SignalX} as a modular, safety-constrained traffic control testbed pairing camera-side perception with microscopic simulation:
+\begin{enumerate}
+    \item A validated four-approach SUMO intersection controlled via TraCI across five demand scenarios (\textit{off-peak, peak, asymmetric, emergency priority, oversaturated}).
+    \item A YOLOv8n + ByteTrack perception module with configurable region-of-interest (ROI) lane mapping, occlusion coasting, density estimation, and a parametric detection noise model.
+    \item A Density-Proportional Adaptive Controller enforcing pedestrian minimum green, maximum green, clearance phases, anti-starvation guards, and scoped emergency-vehicle preemption, benchmarked alongside a PressLight-style DQN agent~\cite{wei2019presslight}.
+\end{enumerate}
+\textit{Scope Disclosure:} All results reported here are obtained within SUMO/TraCI simulation and synthetic noise/video probes; no field signal-controller deployment was undertaken.
+
+\section{Related Work}
+Webster~\cite{webster1958traffic} formalized cycle optimization for stationary arrivals, while Varaiya~\cite{varaiya2013max} introduced decentralized Max-Pressure control guaranteeing maximum throughput stability using upstream-minus-downstream queue differentials. Wei et al.~\cite{wei2019survey} surveyed adaptive and deep RL signal controllers, introducing PressLight~\cite{wei2019presslight} to align DQN rewards directly with intersection pressure minimization and CoLight~\cite{wei2019colight} for multi-intersection graph coordination. On the perception side, Zhang et al.~\cite{zhang2022bytetrack} demonstrated that two-stage IoU association across high- and low-confidence detections preserves tracks through temporary occlusion. SignalX integrates these paradigms inside explicit safety invariants.
+
+\section{System Architecture and Control Design}
+
+\subsection{Vision-to-Simulation Perception Bridge}
+Frame-wise detections from YOLOv8n (COCO vehicle classes: car, motorcycle, bus, truck) are linked using a 6D constant-velocity Kalman filter and two-stage Hungarian IoU matching~\cite{zhang2022bytetrack}. Track IDs prevent duplicate counting across frames, while lane ROIs (\texttt{North\_L0/L1}, etc.) map detections to SUMO inbound lanes (\texttt{NC\_0/NC\_1}, etc.) with sub-millisecond bridge overhead ($0.118$--$0.184\,\text{ms}$ mean loop latency).
+
+\subsection{Adaptive + Priority Control Formulation}
+For each approach $d \in \{\text{N}, \text{S}, \text{E}, \text{W}\}$ with halting queue $q_d$, total vehicle count $n_d$, and priority zone weight $z_d$, weighted approach demand is
+\begin{equation}
+    S_d = z_d \left(1.5\,q_d + 0.6\,(n_d - q_d)\right).
+\end{equation}
+Aggregating phase demands $S_{\text{NS}} = b_{\text{NS}}(S_{\text{N}} + S_{\text{S}})$ and $S_{\text{EW}} = b_{\text{EW}}(S_{\text{E}} + S_{\text{W}})$ with time-of-day biases $b_{\text{NS}}, b_{\text{EW}}$, allocated green duration for active phase $p$ is clipped to strict safety bounds:
+\begin{equation}
+    g_{\text{alloc}} = \text{clip}\!\left(\frac{S_p}{S_{\text{NS}} + S_{\text{EW}}}\,B_{\text{cycle}},\; g_{\min}^{\text{eff}},\; g_{\max}\right),
+\end{equation}
+where $g_{\min}^{\text{eff}} = \max(g_{\min}, g_{\text{ped}}) = 15\,\text{s}$, $g_{\max} = 60\,\text{s}$, every transition passes through mandatory $3\,\text{s}$ yellow and $2\,\text{s}$ all-red intervals, and opposing red wait is capped by an anti-starvation threshold of $70\,\text{s}$. When TraCI detects an emergency vehicle on an opposing inbound approach after $g_{\min}^{\text{eff}}$ has elapsed, the controller safely pre-empts toward that phase (capped at $35\,\text{s}$).
+
+\subsection{Stretch PressLight DQN Controller}
+Following~\cite{wei2019presslight}, we implement a $14 \rightarrow 64 \rightarrow 64 \rightarrow 2$ PyTorch DQN over normalized inbound queues, counts, downstream occupancies, active phase, and elapsed green, optimizing the pressure-delay reward $r_t = -\left(|P_{\text{NS}}| + |P_{\text{EW}}| + 0.1\,\bar{W}_t\right)$ over 8 SUMO episodes under the same safety guards.
+
+\section{Experimental Evaluation}
+
+\subsection{Multi-Seed Controller Comparison}
+Each controller was evaluated over three seeds ($\{42, 101, 202\}$) for $1200\,\text{s}$ per scenario with paired two-sided $t$-tests against Fixed-Time. Table~\ref{tab:m5_results} summarizes mean and 95th-percentile (P95) waiting times.
+
+\begin{table}[htbp]
+\caption{Multi-Seed SUMO Evaluation Results ($1200\,\text{s}$, $n=3$ Seeds)}
+\label{tab:m5_results}
+\centering
+\scriptsize
+\begin{tabular}{llccc}
+\toprule
+Scenario & Controller & Mean Wait (s) & P95 Wait (s) & $p$-value \\
+\midrule
+Off-Peak & Fixed-Time & $10.105 \pm 0.361$ & $39.27$ & --- \\
+Off-Peak & Actuated & $3.396 \pm 0.278$ & $18.67$ & $0.00017$ \\
+Off-Peak & Max-Pressure & $6.375 \pm 0.536$ & $25.87$ & $0.00149$ \\
+Off-Peak & Adaptive & $\mathbf{3.355 \pm 0.363}$ & $19.93$ & $0.00067$ \\
+Off-Peak & PressLight DQN & $11.074 \pm 1.013$ & $51.60$ & $0.32978$ \\
+\midrule
+Peak & Fixed-Time & $10.761 \pm 0.147$ & $45.32$ & --- \\
+Peak & Actuated & $4.662 \pm 0.123$ & $23.33$ & $0.00065$ \\
+Peak & Max-Pressure & $6.859 \pm 0.084$ & $28.63$ & $0.00009$ \\
+Peak & Adaptive & $\mathbf{3.994 \pm 0.048}$ & $\mathbf{20.00}$ & $0.00027$ \\
+Peak & PressLight DQN & $8.844 \pm 1.025$ & $41.25$ & $0.10458$ \\
+\midrule
+Asymmetric & Fixed-Time & $10.443 \pm 0.038$ & $43.45$ & --- \\
+Asymmetric & Actuated & $\mathbf{3.843 \pm 0.476}$ & $\mathbf{19.12}$ & $0.00200$ \\
+Asymmetric & Max-Pressure & $5.709 \pm 0.503$ & $25.67$ & $0.00335$ \\
+Asymmetric & Adaptive & $4.470 \pm 0.348$ & $20.33$ & $0.00102$ \\
+Asymmetric & PressLight DQN & $9.989 \pm 0.398$ & $48.82$ & $0.18751$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Emergency Priority Ablation, Fairness \& Saturation}
+In the \textit{emergency\_priority} scenario, Adaptive+Priority achieves $1.222\,\text{s}$ mean emergency delay versus $12.148\,\text{s}$ (Fixed-Time), $5.000\,\text{s}$ (Actuated), and $9.148\,\text{s}$ (Max-Pressure). Priority ablation across 3 seeds confirms emergency delay drops by $76.4\%$ ($5.18 \pm 1.00\,\text{s} \rightarrow 1.22 \pm 0.67\,\text{s}$) with identical civilian mean wait ($3.96\,\text{s}$). On asymmetric traffic, Jain's fairness index favors Adaptive ($0.8135$) over Actuated ($0.7129$) and Max-Pressure ($0.7080$). Under extreme oversaturation ($\sim 2600\,\text{veh/h}$), Adaptive maintains the lowest delay ($21.745\,\text{s}$, throughput $816/874$), whereas the lightly trained 8-episode DQN degrades out-of-distribution ($52.766\,\text{s}$, $641/754$).
+
+\section{Limitations and Conclusion}
+SignalX validates safe, priority-aware adaptive signal control inside reproducible SUMO simulation. Key limitations include reliance on synthetic demand profiles, absence of an external labeled CCTV benchmark in \texttt{data/videos/} (making physical-camera mAP evaluation pending field annotations), and insufficient DQN training episodes for oversaturated generalization. Future work will extend training budgets and generalize coordination to multi-intersection corridors via graph attention~\cite{wei2019colight}.
+
+\begin{thebibliography}{9}
+\bibitem{webster1958traffic} F. V. Webster, ``Traffic Signal Settings,'' Road Research Technical Paper No. 39, HMSO, 1958.
+\bibitem{varaiya2013max} P. Varaiya, ``Max pressure control of a network of signalized intersections,'' \textit{Transp. Res. Part C}, vol. 36, pp. 177--195, 2013.
+\bibitem{wei2019survey} H. Wei, G. Zheng, V. Gayah, and Z. Li, ``A Survey on Traffic Signal Control Methods,'' \textit{arXiv:1904.08117}, 2019.
+\bibitem{wei2019presslight} H. Wei et al., ``PressLight: Learning Max Pressure Control to Coordinate Traffic Signals in Arterial Network,'' in \textit{Proc. ACM SIGKDD}, 2019, pp. 1290--1298.
+\bibitem{wei2019colight} H. Wei et al., ``CoLight: Learning Network-level Cooperation for Traffic Signal Control,'' in \textit{Proc. ACM CIKM}, 2019, pp. 1913--1922.
+\bibitem{zhang2022bytetrack} Y. Zhang et al., ``ByteTrack: Multi-Object Tracking by Associating Every Detection Box,'' in \textit{Proc. ECCV}, 2022.
+\end{thebibliography}
+
+\end{document}
