@@ -1,0 +1,86 @@
+{
+  "model_checkpoint": "C:\\Users\\ADMIN\\Desktop\\SignalX\\models\\dqn\\presslight_dqn.pt",
+  "checkpoint_bytes": 24169,
+  "episodes": [
+    {
+      "episode": 1,
+      "scenario": "off_peak",
+      "epsilon": 0.25,
+      "episode_reward": -2602.42,
+      "mean_waiting_time_s": 10.877,
+      "p95_waiting_time_s": 53.3,
+      "mean_queue_length": 0.3,
+      "throughput": 74
+    },
+    {
+      "episode": 2,
+      "scenario": "peak",
+      "epsilon": 0.22,
+      "episode_reward": -4461.13,
+      "mean_waiting_time_s": 9.187,
+      "p95_waiting_time_s": 43.7,
+      "mean_queue_length": 0.78,
+      "throughput": 220
+    },
+    {
+      "episode": 3,
+      "scenario": "asymmetric",
+      "epsilon": 0.19,
+      "episode_reward": -4296.62,
+      "mean_waiting_time_s": 11.24,
+      "p95_waiting_time_s": 54.05,
+      "mean_queue_length": 0.62,
+      "throughput": 156
+    },
+    {
+      "episode": 4,
+      "scenario": "emergency_priority",
+      "epsilon": 0.16,
+      "episode_reward": -4238.93,
+      "mean_waiting_time_s": 8.416,
+      "p95_waiting_time_s": 47.0,
+      "mean_queue_length": 0.6,
+      "throughput": 180
+    },
+    {
+      "episode": 5,
+      "scenario": "off_peak",
+      "epsilon": 0.13,
+      "episode_reward": -2900.68,
+      "mean_waiting_time_s": 13.665,
+      "p95_waiting_time_s": 58.3,
+      "mean_queue_length": 0.33,
+      "throughput": 75
+    },
+    {
+      "episode": 6,
+      "scenario": "peak",
+      "epsilon": 0.1,
+      "episode_reward": -5435.42,
+      "mean_waiting_time_s": 12.674,
+      "p95_waiting_time_s": 56.0,
+      "mean_queue_length": 1.03,
+      "throughput": 217
+    },
+    {
+      "episode": 7,
+      "scenario": "asymmetric",
+      "epsilon": 0.07,
+      "episode_reward": -4037.86,
+      "mean_waiting_time_s": 9.924,
+      "p95_waiting_time_s": 55.4,
+      "mean_queue_length": 0.52,
+      "throughput": 154
+    },
+    {
+      "episode": 8,
+      "scenario": "emergency_priority",
+      "epsilon": 0.05,
+      "episode_reward": -4173.89,
+      "mean_waiting_time_s": 9.589,
+      "p95_waiting_time_s": 51.0,
+      "mean_queue_length": 0.6,
+      "throughput": 179
+    }
+  ]
+}
