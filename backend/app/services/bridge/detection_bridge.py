@@ -70,6 +70,24 @@ DEFAULT_APPROACH_TO_EDGE = {
 DEFAULT_EDGE_TO_APPROACH = {v: k for k, v in DEFAULT_APPROACH_TO_EDGE.items()}
 APPROACHES = ["North", "South", "East", "West"]
 
+DEFAULT_LANE_TO_SUMO_LANE = {
+    "North_L0": "NC_0",
+    "North_L1": "NC_1",
+    "South_L0": "SC_0",
+    "South_L1": "SC_1",
+    "East_L0": "EC_0",
+    "East_L1": "EC_1",
+    "West_L0": "WC_0",
+    "West_L1": "WC_1",
+}
+
+DEFAULT_APPROACH_ROUTES = {
+    "North": "N_S",
+    "South": "S_N",
+    "East": "E_W",
+    "West": "W_E",
+}
+
 
 @dataclass
 class BridgeFrameLog:
@@ -85,6 +103,8 @@ class BridgeFrameLog:
     queue_approx: int
     noise_sigma: float
     mode: str
+    loop_latency_ms: float = 0.0
+    lane_counts_json: str = "{}"
 
 
 @dataclass
@@ -97,6 +117,8 @@ class BridgeCycleResult:
     per_approach: Dict[str, dict]
     mode: str
     structured_state: Optional[StructuredTrafficState] = None
+    loop_latency_ms: float = 0.0
+    lane_state_map: Dict[str, int] = None  # type: ignore[assignment]
 
 
 class DetectionSimulationBridge:
@@ -107,15 +129,19 @@ class DetectionSimulationBridge:
     def __init__(
         self,
         approach_map: Optional[Dict[str, str]] = None,
+        lane_map: Optional[Dict[str, str]] = None,
         noise_model: Optional[DetectionNoiseModel] = None,
         density_estimator: Optional[DensityEstimator] = None,
         log_dir: Optional[Path] = None,
         mode: str = "simulation",
+        target_step_period_ms: float = 100.0,
     ):
         self.approach_map = approach_map or dict(DEFAULT_APPROACH_TO_EDGE)
+        self.lane_map = lane_map or dict(DEFAULT_LANE_TO_SUMO_LANE)
         self.noise_model = noise_model or DetectionNoiseModel(sigma=0.0, level="none")
         self.density_estimator = density_estimator or DensityEstimator()
         self.mode = mode
+        self.target_step_period_ms = float(target_step_period_ms)
 
         project_root = self._find_project_root()
         self.log_dir = Path(log_dir) if log_dir else (project_root / "data" / "results")
@@ -125,6 +151,8 @@ class DetectionSimulationBridge:
         self._cycle_results: List[BridgeCycleResult] = []
         self._last_valid_counts: Dict[str, int] = {a: 0 for a in APPROACHES}
         self._latest_structured_state: Optional[StructuredTrafficState] = None
+        self._latencies_ms: List[float] = []
+        self._injected_veh_counter: int = 0
 
         logger.info(
             f"[Bridge] Initialised. Mode={mode}, Noise level={self.noise_model.level}, "
@@ -225,8 +253,9 @@ class DetectionSimulationBridge:
         frame_index: int = 0,
         tl_id: str = "C",
     ) -> BridgeCycleResult:
-        """Read queue/edge counts from a running SUMO simulation via TraCI."""
+        """Read approach & lane queue counts from a running SUMO simulation via TraCI."""
         raw_counts: Dict[str, int] = {}
+        lane_counts_by_app: Dict[str, Dict[str, int]] = {a: {} for a in APPROACHES}
         traci_connected = False
         if TRACI_AVAILABLE:
             try:
@@ -242,12 +271,73 @@ class DetectionSimulationBridge:
                 except Exception as exc:
                     logger.debug(f"[Bridge] TraCI read failed for {edge}: {exc}")
                     raw_counts[approach] = self._last_valid_counts.get(approach, 0)
+
+            for lane_label, sumo_lane in self.lane_map.items():
+                app = lane_label.split("_")[0]
+                if app in lane_counts_by_app:
+                    try:
+                        lane_counts_by_app[app][lane_label] = int(
+                            traci.lane.getLastStepHaltingNumber(sumo_lane)
+                        )
+                    except Exception:
+                        lane_counts_by_app[app][lane_label] = 0
         else:
             raw_counts = {a: 0 for a in APPROACHES}
 
         return self._process_counts(
-            raw_counts, frame_index, sim_time_s * 1000.0, sim_time_s
+            raw_counts,
+            frame_index,
+            sim_time_s * 1000.0,
+            sim_time_s,
+            lane_counts_by_approach=lane_counts_by_app,
         )
+
+    def drive_sumo_demand_from_state(
+        self,
+        state: StructuredTrafficState,
+        sim_step: int,
+        spawn_scale: float = 0.25,
+    ) -> Dict[str, int]:
+        """
+        Translate video-derived per-approach density/counts into synthetic SUMO
+        vehicle insertions via TraCI (M3.1 video-driven SUMO demand mode).
+        Returns the number of synthetic vehicles injected per approach.
+        """
+        injected: Dict[str, int] = {a: 0 for a in APPROACHES}
+        if not TRACI_AVAILABLE:
+            return injected
+        try:
+            if not traci.isLoaded():
+                return injected
+        except Exception:
+            return injected
+
+        existing_routes = set(traci.route.getIDList())
+        for app, app_state in state.per_approach.items():
+            route_id = DEFAULT_APPROACH_ROUTES.get(app)
+            if not route_id or route_id not in existing_routes:
+                continue
+            edge_id = self.approach_map.get(app)
+            try:
+                current_sumo_n = int(traci.edge.getLastStepVehicleNumber(edge_id)) if edge_id else 0
+            except Exception:
+                current_sumo_n = 0
+            deficit = max(0, int(round((app_state.noisy_count - current_sumo_n) * spawn_scale)))
+            for _ in range(min(deficit, 3)):
+                self._injected_veh_counter += 1
+                vid = f"vid_bridge_{sim_step}_{self._injected_veh_counter}"
+                try:
+                    traci.vehicle.add(
+                        vehID=vid,
+                        routeID=route_id,
+                        typeID="passenger",
+                        departLane="best",
+                        departSpeed="max",
+                    )
+                    injected[app] += 1
+                except Exception:
+                    pass
+        return injected
 
     def process_manual_counts(
         self,
@@ -432,6 +522,7 @@ class DetectionSimulationBridge:
         lane_counts_by_approach: Optional[Dict[str, Dict[str, int]]] = None,
         confidences_by_approach: Optional[Dict[str, float]] = None,
     ) -> BridgeCycleResult:
+        t_start = time.perf_counter()
         validated: Dict[str, int] = {}
         safe_input = raw_counts if isinstance(raw_counts, dict) else {}
 
@@ -455,11 +546,19 @@ class DetectionSimulationBridge:
             confidences_by_approach=confidences_by_approach,
         )
 
+        loop_latency_ms = round((time.perf_counter() - t_start) * 1000.0, 3)
+        self._latencies_ms.append(loop_latency_ms)
+
         per_approach_info: Dict[str, dict] = {}
         structured_approaches: Dict[str, ApproachTrafficState] = {}
+        lane_state_map: Dict[str, int] = {}
 
         for approach, dr in density_results.items():
             edge_id = self.approach_map.get(approach, "unknown")
+            for lid, lcnt in dr.lane_counts.items():
+                sumo_lane = self.lane_map.get(lid, lid)
+                lane_state_map[sumo_lane] = lcnt
+
             per_approach_info[approach] = {
                 "raw_count": validated.get(approach, 0),
                 "noisy_count": noisy.get(approach, 0),
@@ -498,6 +597,8 @@ class DetectionSimulationBridge:
                 queue_approx=dr.queue_approx,
                 noise_sigma=self.noise_model.sigma,
                 mode=self.mode,
+                loop_latency_ms=loop_latency_ms,
+                lane_counts_json=json.dumps(dr.lane_counts),
             ))
 
         total = sum(noisy.values())
@@ -521,6 +622,8 @@ class DetectionSimulationBridge:
             per_approach=per_approach_info,
             mode=self.mode,
             structured_state=structured,
+            loop_latency_ms=loop_latency_ms,
+            lane_state_map=lane_state_map,
         )
         self._cycle_results.append(result)
         return result
@@ -539,6 +642,7 @@ class DetectionSimulationBridge:
                 "frame_index", "timestamp_ms", "sim_time_s", "approach",
                 "raw_count", "noisy_count", "density_category",
                 "density_veh_100m", "queue_approx", "noise_sigma", "mode",
+                "loop_latency_ms", "lane_counts_json",
             ])
             writer.writeheader()
             for log in self._frame_logs:
@@ -551,15 +655,40 @@ class DetectionSimulationBridge:
             "noise_config": self.noise_model.get_config(),
             "density_config": self.density_estimator.get_config(),
             "approach_map": self.approach_map,
+            "lane_map": self.lane_map,
+            "timing_stats": self.get_timing_stats(),
         }
         with open(json_path, "w", encoding="utf-8") as f:
             json.dump(summary, f, indent=2)
 
         return {"csv": str(csv_path), "json": str(json_path)}
 
+    def get_timing_stats(self) -> dict:
+        """Return real-time loop timing statistics (M3.3)."""
+        if not self._latencies_ms:
+            return {
+                "cycles": 0,
+                "mean_latency_ms": 0.0,
+                "max_latency_ms": 0.0,
+                "p95_latency_ms": 0.0,
+                "target_step_period_ms": self.target_step_period_ms,
+                "overrun_count": 0,
+            }
+        import numpy as np
+        arr = np.asarray(self._latencies_ms, dtype=float)
+        return {
+            "cycles": len(arr),
+            "mean_latency_ms": round(float(np.mean(arr)), 3),
+            "max_latency_ms": round(float(np.max(arr)), 3),
+            "p95_latency_ms": round(float(np.percentile(arr, 95)), 3),
+            "target_step_period_ms": self.target_step_period_ms,
+            "overrun_count": int(np.sum(arr > self.target_step_period_ms)),
+        }
+
     def clear_logs(self) -> None:
         self._frame_logs.clear()
         self._cycle_results.clear()
+        self._latencies_ms.clear()
         self._latest_structured_state = None
 
     def get_latest_cycle(self) -> Optional[BridgeCycleResult]:
@@ -572,8 +701,10 @@ class DetectionSimulationBridge:
         return {
             "mode": self.mode,
             "approach_map": self.approach_map,
+            "lane_map": self.lane_map,
             "noise_config": self.noise_model.get_config(),
             "density_config": self.density_estimator.get_config(),
+            "timing_stats": self.get_timing_stats(),
             "frames_logged": len(self._frame_logs),
             "cycles_logged": len(self._cycle_results),
             "traci_available": TRACI_AVAILABLE,

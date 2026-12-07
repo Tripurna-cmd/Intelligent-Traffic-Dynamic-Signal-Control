@@ -259,6 +259,27 @@ class TestM1M2IntegrationAndAPI(unittest.TestCase):
         self.assertGreaterEqual(body["steps_executed"], 30)
         self.assertIn("final_phase", body)
 
+    def test_m3_lane_mapping_timing_and_demand_injection(self):
+        from backend.app.services.bridge.detection_bridge import DetectionSimulationBridge
+        from backend.app.services.detection.noise_model import DetectionNoiseModel
+
+        bridge = DetectionSimulationBridge(noise_model=DetectionNoiseModel.from_level("low", seed=42))
+        cyc = bridge.process_manual_counts(
+            {"North": 6, "South": 2, "East": 3, "West": 1},
+            frame_index=1,
+            sim_time_s=1.0,
+            lane_counts_by_approach={
+                "North": {"North_L0": 3, "North_L1": 3},
+                "South": {"South_L0": 1, "South_L1": 1},
+            },
+        )
+        self.assertEqual(cyc.lane_state_map["NC_0"], 3)
+        self.assertEqual(cyc.lane_state_map["SC_1"], 1)
+        self.assertGreaterEqual(cyc.loop_latency_ms, 0.0)
+        stats = bridge.get_timing_stats()
+        self.assertEqual(stats["cycles"], 1)
+        self.assertIn("p95_latency_ms", stats)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
