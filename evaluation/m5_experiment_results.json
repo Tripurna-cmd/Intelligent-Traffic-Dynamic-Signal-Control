@@ -1,0 +1,1110 @@
+{
+  "seeds": [
+    42,
+    101,
+    202
+  ],
+  "max_steps": 1200,
+  "comparison": {
+    "off_peak": {
+      "fixed_time": {
+        "mean_waiting_time_s": {
+          "mean": 10.105,
+          "std": 0.361,
+          "values": [
+            9.691,
+            10.353,
+            10.271
+          ]
+        },
+        "p95_waiting_time_s": {
+          "mean": 39.267,
+          "std": 0.462,
+          "values": [
+            39.8,
+            39.0,
+            39.0
+          ]
+        },
+        "mean_queue_length": {
+          "mean": 0.287,
+          "std": 0.012,
+          "values": [
+            0.28,
+            0.3,
+            0.28
+          ]
+        },
+        "throughput": {
+          "mean": 104.0,
+          "std": 0.0,
+          "values": [
+            104.0,
+            104.0,
+            104.0
+          ]
+        },
+        "emergency_delay_s": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ttest_p_vs_fixed_time": null
+      },
+      "actuated": {
+        "mean_waiting_time_s": {
+          "mean": 3.396,
+          "std": 0.278,
+          "values": [
+            3.089,
+            3.47,
+            3.629
+          ]
+        },
+        "p95_waiting_time_s": {
+          "mean": 18.667,
+          "std": 1.528,
+          "values": [
+            17.0,
+            19.0,
+            20.0
+          ]
+        },
+        "mean_queue_length": {
+          "mean": 0.117,
+          "std": 0.021,
+          "values": [
+            0.1,
+            0.14,
+            0.11
+          ]
+        },
+        "throughput": {
+          "mean": 104.0,
+          "std": 1.0,
+          "values": [
+            105.0,
+            103.0,
+            104.0
+          ]
+        },
+        "emergency_delay_s": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ttest_p_vs_fixed_time": 0.00017
+      },
+      "max_pressure": {
+        "mean_waiting_time_s": {
+          "mean": 6.375,
+          "std": 0.536,
+          "values": [
+            5.782,
+            6.518,
+            6.826
+          ]
+        },
+        "p95_waiting_time_s": {
+          "mean": 25.867,
+          "std": 1.007,
+          "values": [
+            26.0,
+            26.8,
+            24.8
+          ]
+        },
+        "mean_queue_length": {
+          "mean": 0.187,
+          "std": 0.006,
+          "values": [
+            0.19,
+            0.18,
+            0.19
+          ]
+        },
+        "throughput": {
+          "mean": 103.0,
+          "std": 0.0,
+          "values": [
+            103.0,
+            103.0,
+            103.0
+          ]
+        },
+        "emergency_delay_s": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ttest_p_vs_fixed_time": 0.00149
+      },
+      "adaptive": {
+        "mean_waiting_time_s": {
+          "mean": 3.355,
+          "std": 0.363,
+          "values": [
+            3.048,
+            3.26,
+            3.756
+          ]
+        },
+        "p95_waiting_time_s": {
+          "mean": 19.933,
+          "std": 1.102,
+          "values": [
+            18.8,
+            20.0,
+            21.0
+          ]
+        },
+        "mean_queue_length": {
+          "mean": 0.1,
+          "std": 0.0,
+          "values": [
+            0.1,
+            0.1,
+            0.1
+          ]
+        },
+        "throughput": {
+          "mean": 104.0,
+          "std": 0.0,
+          "values": [
+            104.0,
+            104.0,
+            104.0
+          ]
+        },
+        "emergency_delay_s": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ttest_p_vs_fixed_time": 0.00067
+      },
+      "dqn": {
+        "mean_waiting_time_s": {
+          "mean": 11.074,
+          "std": 1.013,
+          "values": [
+            11.897,
+            9.943,
+            11.381
+          ]
+        },
+        "p95_waiting_time_s": {
+          "mean": 51.6,
+          "std": 7.624,
+          "values": [
+            55.8,
+            42.8,
+            56.2
+          ]
+        },
+        "mean_queue_length": {
+          "mean": 0.3,
+          "std": 0.026,
+          "values": [
+            0.31,
+            0.27,
+            0.32
+          ]
+        },
+        "throughput": {
+          "mean": 103.0,
+          "std": 0.0,
+          "values": [
+            103.0,
+            103.0,
+            103.0
+          ]
+        },
+        "emergency_delay_s": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ttest_p_vs_fixed_time": 0.32978
+      }
+    },
+    "peak": {
+      "fixed_time": {
+        "mean_waiting_time_s": {
+          "mean": 10.761,
+          "std": 0.147,
+          "values": [
+            10.826,
+            10.865,
+            10.593
+          ]
+        },
+        "p95_waiting_time_s": {
+          "mean": 45.317,
+          "std": 0.592,
+          "values": [
+            45.0,
+            46.0,
+            44.95
+          ]
+        },
+        "mean_queue_length": {
+          "mean": 0.85,
+          "std": 0.0,
+          "values": [
+            0.85,
+            0.85,
+            0.85
+          ]
+        },
+        "throughput": {
+          "mean": 294.0,
+          "std": 1.0,
+          "values": [
+            293.0,
+            295.0,
+            294.0
+          ]
+        },
+        "emergency_delay_s": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ttest_p_vs_fixed_time": null
+      },
+      "actuated": {
+        "mean_waiting_time_s": {
+          "mean": 4.662,
+          "std": 0.123,
+          "values": [
+            4.609,
+            4.574,
+            4.803
+          ]
+        },
+        "p95_waiting_time_s": {
+          "mean": 23.333,
+          "std": 3.215,
+          "values": [
+            22.0,
+            21.0,
+            27.0
+          ]
+        },
+        "mean_queue_length": {
+          "mean": 0.413,
+          "std": 0.055,
+          "values": [
+            0.45,
+            0.35,
+            0.44
+          ]
+        },
+        "throughput": {
+          "mean": 293.0,
+          "std": 0.0,
+          "values": [
+            293.0,
+            293.0,
+            293.0
+          ]
+        },
+        "emergency_delay_s": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ttest_p_vs_fixed_time": 0.00065
+      },
+      "max_pressure": {
+        "mean_waiting_time_s": {
+          "mean": 6.859,
+          "std": 0.084,
+          "values": [
+            6.889,
+            6.923,
+            6.764
+          ]
+        },
+        "p95_waiting_time_s": {
+          "mean": 28.633,
+          "std": 0.592,
+          "values": [
+            27.95,
+            28.95,
+            29.0
+          ]
+        },
+        "mean_queue_length": {
+          "mean": 0.67,
+          "std": 0.026,
+          "values": [
+            0.66,
+            0.65,
+            0.7
+          ]
+        },
+        "throughput": {
+          "mean": 293.0,
+          "std": 0.0,
+          "values": [
+            293.0,
+            293.0,
+            293.0
+          ]
+        },
+        "emergency_delay_s": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ttest_p_vs_fixed_time": 9e-05
+      },
+      "adaptive": {
+        "mean_waiting_time_s": {
+          "mean": 3.994,
+          "std": 0.048,
+          "values": [
+            3.964,
+            3.969,
+            4.049
+          ]
+        },
+        "p95_waiting_time_s": {
+          "mean": 20.0,
+          "std": 0.0,
+          "values": [
+            20.0,
+            20.0,
+            20.0
+          ]
+        },
+        "mean_queue_length": {
+          "mean": 0.49,
+          "std": 0.026,
+          "values": [
+            0.5,
+            0.46,
+            0.51
+          ]
+        },
+        "throughput": {
+          "mean": 294.0,
+          "std": 1.732,
+          "values": [
+            295.0,
+            295.0,
+            292.0
+          ]
+        },
+        "emergency_delay_s": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ttest_p_vs_fixed_time": 0.00027
+      },
+      "dqn": {
+        "mean_waiting_time_s": {
+          "mean": 8.844,
+          "std": 1.025,
+          "values": [
+            8.112,
+            8.405,
+            10.016
+          ]
+        },
+        "p95_waiting_time_s": {
+          "mean": 41.25,
+          "std": 5.159,
+          "values": [
+            36.9,
+            39.9,
+            46.95
+          ]
+        },
+        "mean_queue_length": {
+          "mean": 0.773,
+          "std": 0.059,
+          "values": [
+            0.73,
+            0.75,
+            0.84
+          ]
+        },
+        "throughput": {
+          "mean": 293.667,
+          "std": 0.577,
+          "values": [
+            294.0,
+            294.0,
+            293.0
+          ]
+        },
+        "emergency_delay_s": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ttest_p_vs_fixed_time": 0.10458
+      }
+    },
+    "asymmetric": {
+      "fixed_time": {
+        "mean_waiting_time_s": {
+          "mean": 10.443,
+          "std": 0.038,
+          "values": [
+            10.485,
+            10.412,
+            10.432
+          ]
+        },
+        "p95_waiting_time_s": {
+          "mean": 43.45,
+          "std": 1.381,
+          "values": [
+            45.0,
+            42.35,
+            43.0
+          ]
+        },
+        "mean_queue_length": {
+          "mean": 0.593,
+          "std": 0.006,
+          "values": [
+            0.59,
+            0.59,
+            0.6
+          ]
+        },
+        "throughput": {
+          "mean": 209.0,
+          "std": 0.0,
+          "values": [
+            209.0,
+            209.0,
+            209.0
+          ]
+        },
+        "emergency_delay_s": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ttest_p_vs_fixed_time": null
+      },
+      "actuated": {
+        "mean_waiting_time_s": {
+          "mean": 3.843,
+          "std": 0.476,
+          "values": [
+            3.392,
+            4.34,
+            3.798
+          ]
+        },
+        "p95_waiting_time_s": {
+          "mean": 19.117,
+          "std": 0.831,
+          "values": [
+            18.35,
+            20.0,
+            19.0
+          ]
+        },
+        "mean_queue_length": {
+          "mean": 0.21,
+          "std": 0.061,
+          "values": [
+            0.17,
+            0.28,
+            0.18
+          ]
+        },
+        "throughput": {
+          "mean": 209.0,
+          "std": 0.0,
+          "values": [
+            209.0,
+            209.0,
+            209.0
+          ]
+        },
+        "emergency_delay_s": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ttest_p_vs_fixed_time": 0.002
+      },
+      "max_pressure": {
+        "mean_waiting_time_s": {
+          "mean": 5.709,
+          "std": 0.503,
+          "values": [
+            6.011,
+            5.129,
+            5.988
+          ]
+        },
+        "p95_waiting_time_s": {
+          "mean": 25.667,
+          "std": 1.155,
+          "values": [
+            25.0,
+            25.0,
+            27.0
+          ]
+        },
+        "mean_queue_length": {
+          "mean": 0.37,
+          "std": 0.056,
+          "values": [
+            0.36,
+            0.32,
+            0.43
+          ]
+        },
+        "throughput": {
+          "mean": 209.0,
+          "std": 0.0,
+          "values": [
+            209.0,
+            209.0,
+            209.0
+          ]
+        },
+        "emergency_delay_s": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ttest_p_vs_fixed_time": 0.00335
+      },
+      "adaptive": {
+        "mean_waiting_time_s": {
+          "mean": 4.47,
+          "std": 0.348,
+          "values": [
+            4.759,
+            4.566,
+            4.084
+          ]
+        },
+        "p95_waiting_time_s": {
+          "mean": 20.333,
+          "std": 0.577,
+          "values": [
+            21.0,
+            20.0,
+            20.0
+          ]
+        },
+        "mean_queue_length": {
+          "mean": 0.323,
+          "std": 0.015,
+          "values": [
+            0.32,
+            0.34,
+            0.31
+          ]
+        },
+        "throughput": {
+          "mean": 208.333,
+          "std": 0.577,
+          "values": [
+            209.0,
+            208.0,
+            208.0
+          ]
+        },
+        "emergency_delay_s": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ttest_p_vs_fixed_time": 0.00102
+      },
+      "dqn": {
+        "mean_waiting_time_s": {
+          "mean": 9.989,
+          "std": 0.398,
+          "values": [
+            10.112,
+            10.31,
+            9.544
+          ]
+        },
+        "p95_waiting_time_s": {
+          "mean": 48.817,
+          "std": 0.503,
+          "values": [
+            49.35,
+            48.75,
+            48.35
+          ]
+        },
+        "mean_queue_length": {
+          "mean": 0.58,
+          "std": 0.04,
+          "values": [
+            0.58,
+            0.62,
+            0.54
+          ]
+        },
+        "throughput": {
+          "mean": 207.0,
+          "std": 0.0,
+          "values": [
+            207.0,
+            207.0,
+            207.0
+          ]
+        },
+        "emergency_delay_s": {
+          "mean": 0.0,
+          "std": 0.0,
+          "values": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "ttest_p_vs_fixed_time": 0.18751
+      }
+    },
+    "emergency_priority": {
+      "fixed_time": {
+        "mean_waiting_time_s": {
+          "mean": 10.439,
+          "std": 0.486,
+          "values": [
+            9.987,
+            10.377,
+            10.953
+          ]
+        },
+        "p95_waiting_time_s": {
+          "mean": 44.367,
+          "std": 0.742,
+          "values": [
+            43.55,
+            44.55,
+            45.0
+          ]
+        },
+        "mean_queue_length": {
+          "mean": 0.707,
+          "std": 0.021,
+          "values": [
+            0.69,
+            0.7,
+            0.73
+          ]
+        },
+        "throughput": {
+          "mean": 243.333,
+          "std": 0.577,
+          "values": [
+            243.0,
+            243.0,
+            244.0
+          ]
+        },
+        "emergency_delay_s": {
+          "mean": 12.148,
+          "std": 0.548,
+          "values": [
+            11.778,
+            11.889,
+            12.778
+          ]
+        },
+        "ttest_p_vs_fixed_time": null
+      },
+      "actuated": {
+        "mean_waiting_time_s": {
+          "mean": 4.142,
+          "std": 0.338,
+          "values": [
+            3.853,
+            4.058,
+            4.514
+          ]
+        },
+        "p95_waiting_time_s": {
+          "mean": 20.55,
+          "std": 0.867,
+          "values": [
+            20.1,
+            20.0,
+            21.55
+          ]
+        },
+        "mean_queue_length": {
+          "mean": 0.327,
+          "std": 0.038,
+          "values": [
+            0.31,
+            0.3,
+            0.37
+          ]
+        },
+        "throughput": {
+          "mean": 245.0,
+          "std": 0.0,
+          "values": [
+            245.0,
+            245.0,
+            245.0
+          ]
+        },
+        "emergency_delay_s": {
+          "mean": 5.0,
+          "std": 3.164,
+          "values": [
+            2.222,
+            4.333,
+            8.444
+          ]
+        },
+        "ttest_p_vs_fixed_time": 0.0002
+      },
+      "max_pressure": {
+        "mean_waiting_time_s": {
+          "mean": 5.88,
+          "std": 0.244,
+          "values": [
+            6.13,
+            5.868,
+            5.643
+          ]
+        },
+        "p95_waiting_time_s": {
+          "mean": 25.85,
+          "std": 0.26,
+          "values": [
+            26.0,
+            25.55,
+            26.0
+          ]
+        },
+        "mean_queue_length": {
+          "mean": 0.473,
+          "std": 0.025,
+          "values": [
+            0.5,
+            0.45,
+            0.47
+          ]
+        },
+        "throughput": {
+          "mean": 243.667,
+          "std": 1.155,
+          "values": [
+            245.0,
+            243.0,
+            243.0
+          ]
+        },
+        "emergency_delay_s": {
+          "mean": 9.148,
+          "std": 4.914,
+          "values": [
+            12.778,
+            11.111,
+            3.556
+          ]
+        },
+        "ttest_p_vs_fixed_time": 0.00839
+      },
+      "adaptive": {
+        "mean_waiting_time_s": {
+          "mean": 3.958,
+          "std": 0.104,
+          "values": [
+            3.847,
+            4.053,
+            3.975
+          ]
+        },
+        "p95_waiting_time_s": {
+          "mean": 20.0,
+          "std": 0.0,
+          "values": [
+            20.0,
+            20.0,
+            20.0
+          ]
+        },
+        "mean_queue_length": {
+          "mean": 0.46,
+          "std": 0.053,
+          "values": [
+            0.4,
+            0.5,
+            0.48
+          ]
+        },
+        "throughput": {
+          "mean": 245.0,
+          "std": 0.0,
+          "values": [
+            245.0,
+            245.0,
+            245.0
+          ]
+        },
+        "emergency_delay_s": {
+          "mean": 1.222,
+          "std": 0.667,
+          "values": [
+            1.889,
+            0.556,
+            1.222
+          ]
+        },
+        "ttest_p_vs_fixed_time": 0.00154
+      },
+      "dqn": {
+        "mean_waiting_time_s": {
+          "mean": 9.313,
+          "std": 1.204,
+          "values": [
+            9.69,
+            7.966,
+            10.283
+          ]
+        },
+        "p95_waiting_time_s": {
+          "mean": 51.283,
+          "std": 4.7,
+          "values": [
+            52.85,
+            46.0,
+            55.0
+          ]
+        },
+        "mean_queue_length": {
+          "mean": 0.67,
+          "std": 0.098,
+          "values": [
+            0.7,
+            0.56,
+            0.75
+          ]
+        },
+        "throughput": {
+          "mean": 241.667,
+          "std": 1.155,
+          "values": [
+            241.0,
+            241.0,
+            243.0
+          ]
+        },
+        "emergency_delay_s": {
+          "mean": 2.222,
+          "std": 1.444,
+          "values": [
+            3.111,
+            0.556,
+            3.0
+          ]
+        },
+        "ttest_p_vs_fixed_time": 0.22605
+      }
+    }
+  },
+  "noise_robustness": {
+    "none": {
+      "steps": 600,
+      "throughput": 106,
+      "timing_stats": {
+        "cycles": 600,
+        "mean_latency_ms": 0.156,
+        "max_latency_ms": 0.512,
+        "p95_latency_ms": 0.245,
+        "target_step_period_ms": 100.0,
+        "overrun_count": 0
+      }
+    },
+    "low": {
+      "steps": 600,
+      "throughput": 106,
+      "timing_stats": {
+        "cycles": 600,
+        "mean_latency_ms": 0.155,
+        "max_latency_ms": 0.346,
+        "p95_latency_ms": 0.229,
+        "target_step_period_ms": 100.0,
+        "overrun_count": 0
+      }
+    },
+    "medium": {
+      "steps": 600,
+      "throughput": 104,
+      "timing_stats": {
+        "cycles": 600,
+        "mean_latency_ms": 0.155,
+        "max_latency_ms": 0.465,
+        "p95_latency_ms": 0.222,
+        "target_step_period_ms": 100.0,
+        "overrun_count": 0
+      }
+    },
+    "high": {
+      "steps": 600,
+      "throughput": 105,
+      "timing_stats": {
+        "cycles": 600,
+        "mean_latency_ms": 0.161,
+        "max_latency_ms": 0.299,
+        "p95_latency_ms": 0.227,
+        "target_step_period_ms": 100.0,
+        "overrun_count": 0
+      }
+    }
+  },
+  "demand_surge": {
+    "fixed_time": {
+      "mean_waiting_time_s": 22.996,
+      "p95_waiting_time_s": 82.3,
+      "mean_queue_length": 5.07,
+      "throughput": 600
+    },
+    "max_pressure": {
+      "mean_waiting_time_s": 21.438,
+      "p95_waiting_time_s": 80.0,
+      "mean_queue_length": 4.77,
+      "throughput": 595
+    },
+    "adaptive": {
+      "mean_waiting_time_s": 18.907,
+      "p95_waiting_time_s": 77.3,
+      "mean_queue_length": 4.12,
+      "throughput": 605
+    }
+  },
+  "priority_ablation": {
+    "with_priority": {
+      "mean_waiting_time_s": {
+        "mean": 3.958,
+        "std": 0.104,
+        "values": [
+          3.847,
+          4.053,
+          3.975
+        ]
+      },
+      "emergency_delay_s": {
+        "mean": 1.222,
+        "std": 0.667,
+        "values": [
+          1.889,
+          0.556,
+          1.222
+        ]
+      },
+      "throughput": {
+        "mean": 245.0,
+        "std": 0.0,
+        "values": [
+          245.0,
+          245.0,
+          245.0
+        ]
+      },
+      "total_preemptions": 14
+    },
+    "without_priority": {
+      "mean_waiting_time_s": {
+        "mean": 3.956,
+        "std": 0.124,
+        "values": [
+          3.814,
+          4.039,
+          4.016
+        ]
+      },
+      "emergency_delay_s": {
+        "mean": 5.185,
+        "std": 1.002,
+        "values": [
+          6.222,
+          4.222,
+          5.111
+        ]
+      },
+      "throughput": {
+        "mean": 245.0,
+        "std": 0.0,
+        "values": [
+          245.0,
+          245.0,
+          245.0
+        ]
+      },
+      "total_preemptions": 0
+    }
+  }
+}

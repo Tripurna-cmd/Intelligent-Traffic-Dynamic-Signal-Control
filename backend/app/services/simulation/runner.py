@@ -260,6 +260,7 @@ class SimulationRunner:
         throughput = 0
         vehicles_seen: set = set()
         depart_times: Dict[str, float] = {}
+        emergency_vids: set = set()
         travel_times: List[float] = []
         vehicle_max_wait: Dict[str, float] = {}
         emergency_waits: Dict[str, float] = {}
@@ -276,15 +277,21 @@ class SimulationRunner:
                 for vid in traci.simulation.getDepartedIDList():
                     vehicles_seen.add(vid)
                     depart_times[vid] = sim_time
-
-                for vid in traci.vehicle.getIDList():
                     try:
-                        w_acc = float(traci.vehicle.getAccumulatedWaitingTime(vid))
-                        vehicle_max_wait[vid] = max(vehicle_max_wait.get(vid, 0.0), w_acc)
                         if traci.vehicle.getTypeID(vid) == "emergency" or traci.vehicle.getVehicleClass(vid) == "emergency":
-                            emergency_waits[vid] = max(emergency_waits.get(vid, 0.0), w_acc)
+                            emergency_vids.add(vid)
                     except Exception:
                         pass
+
+                if step_count % 5 == 0 or emergency_vids:
+                    for vid in traci.vehicle.getIDList():
+                        try:
+                            w_acc = float(traci.vehicle.getAccumulatedWaitingTime(vid))
+                            vehicle_max_wait[vid] = max(vehicle_max_wait.get(vid, 0.0), w_acc)
+                            if vid in emergency_vids:
+                                emergency_waits[vid] = max(emergency_waits.get(vid, 0.0), w_acc)
+                        except Exception:
+                            pass
 
                 arrived_ids = traci.simulation.getArrivedIDList()
                 throughput += len(arrived_ids)
