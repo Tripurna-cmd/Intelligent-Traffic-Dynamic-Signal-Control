@@ -1,0 +1,240 @@
+{
+  "noise_demand_matrix": {
+    "off_peak": {
+      "none": {
+        "throughput": 56,
+        "mean_latency_ms": 0.125
+      },
+      "low": {
+        "throughput": 56,
+        "mean_latency_ms": 0.184
+      },
+      "medium": {
+        "throughput": 53,
+        "mean_latency_ms": 0.158
+      },
+      "high": {
+        "throughput": 54,
+        "mean_latency_ms": 0.154
+      }
+    },
+    "peak": {
+      "none": {
+        "throughput": 147,
+        "mean_latency_ms": 0.118
+      },
+      "low": {
+        "throughput": 147,
+        "mean_latency_ms": 0.154
+      },
+      "medium": {
+        "throughput": 147,
+        "mean_latency_ms": 0.153
+      },
+      "high": {
+        "throughput": 147,
+        "mean_latency_ms": 0.158
+      }
+    },
+    "asymmetric": {
+      "none": {
+        "throughput": 106,
+        "mean_latency_ms": 0.125
+      },
+      "low": {
+        "throughput": 106,
+        "mean_latency_ms": 0.161
+      },
+      "medium": {
+        "throughput": 104,
+        "mean_latency_ms": 0.152
+      },
+      "high": {
+        "throughput": 105,
+        "mean_latency_ms": 0.151
+      }
+    }
+  },
+  "timing_sensitivity": [
+    {
+      "min_green_s": 10,
+      "max_green_s": 40,
+      "mean_waiting_time_s": 4.097,
+      "p95_waiting_time_s": 18.7,
+      "mean_queue_length": 0.35,
+      "throughput": 220
+    },
+    {
+      "min_green_s": 10,
+      "max_green_s": 60,
+      "mean_waiting_time_s": 4.097,
+      "p95_waiting_time_s": 18.7,
+      "mean_queue_length": 0.35,
+      "throughput": 220
+    },
+    {
+      "min_green_s": 10,
+      "max_green_s": 80,
+      "mean_waiting_time_s": 4.097,
+      "p95_waiting_time_s": 18.7,
+      "mean_queue_length": 0.35,
+      "throughput": 220
+    },
+    {
+      "min_green_s": 15,
+      "max_green_s": 40,
+      "mean_waiting_time_s": 3.652,
+      "p95_waiting_time_s": 20.0,
+      "mean_queue_length": 0.35,
+      "throughput": 220
+    },
+    {
+      "min_green_s": 15,
+      "max_green_s": 60,
+      "mean_waiting_time_s": 3.652,
+      "p95_waiting_time_s": 20.0,
+      "mean_queue_length": 0.35,
+      "throughput": 220
+    },
+    {
+      "min_green_s": 15,
+      "max_green_s": 80,
+      "mean_waiting_time_s": 3.652,
+      "p95_waiting_time_s": 20.0,
+      "mean_queue_length": 0.35,
+      "throughput": 220
+    },
+    {
+      "min_green_s": 20,
+      "max_green_s": 40,
+      "mean_waiting_time_s": 5.676,
+      "p95_waiting_time_s": 25.0,
+      "mean_queue_length": 0.51,
+      "throughput": 220
+    },
+    {
+      "min_green_s": 20,
+      "max_green_s": 60,
+      "mean_waiting_time_s": 5.676,
+      "p95_waiting_time_s": 25.0,
+      "mean_queue_length": 0.51,
+      "throughput": 220
+    },
+    {
+      "min_green_s": 20,
+      "max_green_s": 80,
+      "mean_waiting_time_s": 5.676,
+      "p95_waiting_time_s": 25.0,
+      "mean_queue_length": 0.51,
+      "throughput": 220
+    }
+  ],
+  "fairness_study": {
+    "fixed_time": {
+      "mean_waiting_time_s": 10.485,
+      "throughput": 209,
+      "per_approach_avg_wait": {
+        "North": 4.14,
+        "South": 1.16,
+        "East": 3.39,
+        "West": 5.1
+      },
+      "jains_fairness_index": 0.8491
+    },
+    "actuated": {
+      "mean_waiting_time_s": 3.392,
+      "throughput": 209,
+      "per_approach_avg_wait": {
+        "North": 0.74,
+        "South": 0.05,
+        "East": 0.56,
+        "West": 1.16
+      },
+      "jains_fairness_index": 0.7129
+    },
+    "max_pressure": {
+      "mean_waiting_time_s": 6.011,
+      "throughput": 209,
+      "per_approach_avg_wait": {
+        "North": 2.27,
+        "South": 0.53,
+        "East": 0.6,
+        "West": 2.75
+      },
+      "jains_fairness_index": 0.708
+    },
+    "adaptive": {
+      "mean_waiting_time_s": 4.759,
+      "throughput": 209,
+      "per_approach_avg_wait": {
+        "North": 2.09,
+        "South": 0.38,
+        "East": 1.18,
+        "West": 1.71
+      },
+      "jains_fairness_index": 0.8135
+    }
+  },
+  "anti_starvation_sweep": [
+    {
+      "anti_starvation_s": 35,
+      "mean_waiting_time_s": 4.759,
+      "jains_fairness_index": 0.8135,
+      "throughput": 209
+    },
+    {
+      "anti_starvation_s": 70,
+      "mean_waiting_time_s": 4.759,
+      "jains_fairness_index": 0.8135,
+      "throughput": 209
+    },
+    {
+      "anti_starvation_s": 120,
+      "mean_waiting_time_s": 4.759,
+      "jains_fairness_index": 0.8135,
+      "throughput": 209
+    }
+  ],
+  "oversaturated_failure_cases": {
+    "fixed_time": {
+      "vehicles_inserted": 874,
+      "total_throughput": 806,
+      "unserved_ratio": 0.078,
+      "mean_waiting_time_s": 26.94,
+      "p95_waiting_time_s": 83.35,
+      "mean_queue_length": 5.88
+    },
+    "actuated": {
+      "vehicles_inserted": 874,
+      "total_throughput": 815,
+      "unserved_ratio": 0.068,
+      "mean_waiting_time_s": 24.34,
+      "p95_waiting_time_s": 88.35,
+      "mean_queue_length": 5.38
+    },
+    "max_pressure": {
+      "vehicles_inserted": 874,
+      "total_throughput": 808,
+      "unserved_ratio": 0.076,
+      "mean_waiting_time_s": 24.749,
+      "p95_waiting_time_s": 81.0,
+      "mean_queue_length": 5.54
+    },
+    "adaptive": {
+      "vehicles_inserted": 874,
+      "total_throughput": 816,
+      "unserved_ratio": 0.066,
+      "mean_waiting_time_s": 21.745,
+      "p95_waiting_time_s": 78.0,
+      "mean_queue_length": 4.61
+    },
+    "dqn": {
+      "vehicles_inserted": 754,
+      "total_throughput": 641,
+      "unserved_ratio": 0.15,
+      "mean_waiting_time_s": 52.766,
+      "p95_waiting_time_s": 92.0,
+      "mean_queue_length": 15.96
+    }
+  }
+}
