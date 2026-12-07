@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SignalX — Four-Arm Intersection Edges
+  Inbound edges:  -E0 (N->J0), -E1 (E->J0), -E2 (S->J0), -E3 (W->J0)
+  Outbound edges:  E0 (J0->N),  E1 (J0->E),  E2 (J0->S),  E3 (J0->W)
+  speed = 13.89 m/s = 50 km/h
+-->
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <!-- Inbound (approach) edges -->
+    <edge id="-E0" from="J1" to="J0" numLanes="2" speed="13.89" priority="-1"/>
+    <edge id="-E1" from="J2" to="J0" numLanes="2" speed="13.89" priority="-1"/>
+    <edge id="-E2" from="J3" to="J0" numLanes="2" speed="13.89" priority="-1"/>
+    <edge id="-E3" from="J4" to="J0" numLanes="2" speed="13.89" priority="-1"/>
+    <!-- Outbound (departure) edges -->
+    <edge id="E0"  from="J0" to="J1" numLanes="2" speed="13.89" priority="-1"/>
+    <edge id="E1"  from="J0" to="J2" numLanes="2" speed="13.89" priority="-1"/>
+    <edge id="E2"  from="J0" to="J3" numLanes="2" speed="13.89" priority="-1"/>
+    <edge id="E3"  from="J0" to="J4" numLanes="2" speed="13.89" priority="-1"/>
+</edges>
