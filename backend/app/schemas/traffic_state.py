@@ -41,8 +41,8 @@ class StructuredTrafficState(BaseModel):
 
 class SimulationStartRequest(BaseModel):
     """Request schema for POST /api/simulation/start."""
-    scenario: Literal["off_peak", "peak", "asymmetric"] = "off_peak"
-    controller: Literal["fixed_time", "actuated", "max_pressure"] = "fixed_time"
+    scenario: Literal["off_peak", "peak", "asymmetric", "emergency_priority", "oversaturated"] = "off_peak"
+    controller: Literal["fixed_time", "actuated", "max_pressure", "adaptive", "dqn"] = "fixed_time"
     max_steps: int = Field(default=600, ge=10, le=3600)
     log_every: int = Field(default=10, ge=1, le=100)
     gui: bool = False

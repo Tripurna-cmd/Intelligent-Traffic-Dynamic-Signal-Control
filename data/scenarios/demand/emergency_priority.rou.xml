@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SignalX - Scenario D: Emergency Priority & Mixed Peak Demand
+  =============================================================
+  Assumptions (synthetic test demand, seed=42, duration=3600s):
+    - Background asymmetric/moderate-high traffic (~760 veh/h)
+    - Periodic emergency vehicles (vType="emergency") arriving on all 4 arms
+      so priority management and ablation (with vs without priority) can be evaluated.
+-->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+
+    <vType id="passenger" accel="2.6" decel="4.5" sigma="0.5" length="4.5"
+           minGap="2.5" maxSpeed="13.89" guiShape="passenger" color="0.80,0.80,0.80"/>
+    <vType id="bus" accel="1.2" decel="4.0" sigma="0.3" length="12.0"
+           minGap="3.0" maxSpeed="11.11" guiShape="bus" color="0.20,0.50,0.80"/>
+    <vType id="truck" accel="1.0" decel="3.5" sigma="0.4" length="10.0"
+           minGap="3.0" maxSpeed="11.11" guiShape="truck" color="0.60,0.30,0.10"/>
+    <vType id="motorcycle" accel="3.0" decel="5.0" sigma="0.6" length="2.2"
+           minGap="1.5" maxSpeed="16.67" guiShape="moped" color="0.90,0.60,0.10"/>
+    <vType id="emergency" vClass="emergency" accel="3.0" decel="5.5" sigma="0.1" length="5.5"
+           minGap="2.0" maxSpeed="19.44" guiShape="emergency" color="1.00,0.10,0.10"/>
+
+    <route id="N_S" edges="NC CS"/>
+    <route id="N_E" edges="NC CE"/>
+    <route id="N_W" edges="NC CW"/>
+    <route id="S_N" edges="SC CN"/>
+    <route id="S_E" edges="SC CE"/>
+    <route id="S_W" edges="SC CW"/>
+    <route id="E_N" edges="EC CN"/>
+    <route id="E_S" edges="EC CS"/>
+    <route id="E_W" edges="EC CW"/>
+    <route id="W_N" edges="WC CN"/>
+    <route id="W_S" edges="WC CS"/>
+    <route id="W_E" edges="WC CE"/>
+
+    <!-- Background traffic (~760 veh/h) -->
+    <flow id="f_NS_car" route="N_S" type="passenger" begin="0" end="3600" vehsPerHour="130" departLane="best" departSpeed="max"/>
+    <flow id="f_NE_car" route="N_E" type="passenger" begin="0" end="3600" vehsPerHour="55" departLane="best" departSpeed="max"/>
+    <flow id="f_NW_car" route="N_W" type="passenger" begin="0" end="3600" vehsPerHour="35" departLane="best" departSpeed="max"/>
+    <flow id="f_NS_trk" route="N_S" type="truck" begin="0" end="3600" vehsPerHour="12" departLane="best" departSpeed="max"/>
+    <flow id="f_NS_bus" route="N_S" type="bus" begin="0" end="3600" vehsPerHour="8" departLane="best" departSpeed="max"/>
+
+    <flow id="f_SN_car" route="S_N" type="passenger" begin="0" end="3600" vehsPerHour="50" departLane="best" departSpeed="max"/>
+    <flow id="f_SE_car" route="S_E" type="passenger" begin="0" end="3600" vehsPerHour="25" departLane="best" departSpeed="max"/>
+    <flow id="f_SW_car" route="S_W" type="passenger" begin="0" end="3600" vehsPerHour="20" departLane="best" departSpeed="max"/>
+
+    <flow id="f_WE_car" route="W_E" type="passenger" begin="0" end="3600" vehsPerHour="140" departLane="best" departSpeed="max"/>
+    <flow id="f_WN_car" route="W_N" type="passenger" begin="0" end="3600" vehsPerHour="45" departLane="best" departSpeed="max"/>
+    <flow id="f_WS_car" route="W_S" type="passenger" begin="0" end="3600" vehsPerHour="30" departLane="best" departSpeed="max"/>
+    <flow id="f_WE_bus" route="W_E" type="bus" begin="0" end="3600" vehsPerHour="8" departLane="best" departSpeed="max"/>
+
+    <flow id="f_EW_car" route="E_W" type="passenger" begin="0" end="3600" vehsPerHour="85" departLane="best" departSpeed="max"/>
+    <flow id="f_EN_car" route="E_N" type="passenger" begin="0" end="3600" vehsPerHour="35" departLane="best" departSpeed="max"/>
+    <flow id="f_ES_car" route="E_S" type="passenger" begin="0" end="3600" vehsPerHour="30" departLane="best" departSpeed="max"/>
+
+    <!-- Periodic emergency vehicles across all 4 approaches -->
+    <flow id="f_emg_N" route="N_S" type="emergency" begin="120" end="3500" period="480" departLane="best" departSpeed="max"/>
+    <flow id="f_emg_E" route="E_W" type="emergency" begin="240" end="3500" period="480" departLane="best" departSpeed="max"/>
+    <flow id="f_emg_S" route="S_N" type="emergency" begin="360" end="3500" period="480" departLane="best" departSpeed="max"/>
+    <flow id="f_emg_W" route="W_E" type="emergency" begin="480" end="3500" period="480" departLane="best" departSpeed="max"/>
+
+</routes>

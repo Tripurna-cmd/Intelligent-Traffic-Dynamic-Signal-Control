@@ -67,6 +67,7 @@ SCENARIO_CONFIGS: Dict[str, Path] = {
     "off_peak": SCENARIOS_DIR / "intersection" / "configuration" / "off_peak.sumocfg",
     "peak": SCENARIOS_DIR / "intersection" / "configuration" / "peak.sumocfg",
     "asymmetric": SCENARIOS_DIR / "intersection" / "configuration" / "asymmetric.sumocfg",
+    "emergency_priority": SCENARIOS_DIR / "intersection" / "configuration" / "emergency_priority.sumocfg",
 }
 
 JUNCTION_ID = "C"
@@ -113,6 +114,9 @@ class SimulationResults:
     per_approach_avg_wait: Dict[str, float]
     per_approach_avg_count: Dict[str, float] = field(default_factory=dict)
     mean_travel_time_s: float = 0.0
+    p95_waiting_time_s: float = 0.0
+    mean_emergency_wait_s: float = 0.0
+    emergency_vehicles_count: int = 0
     step_log: List[StepMetrics] = field(default_factory=list)
     notes: str = ""
 
@@ -157,11 +161,15 @@ class SimulationRunner:
         from backend.app.services.controllers.fixed_time import FixedTimeController
         from backend.app.services.controllers.actuated import ActuatedController
         from backend.app.services.controllers.max_pressure import MaxPressureController
+        from backend.app.services.controllers.adaptive_priority import AdaptivePriorityController
+        from backend.app.services.controllers.dqn_presslight import DQNPressLightController
 
         controllers = {
             "fixed_time": FixedTimeController,
             "actuated": ActuatedController,
             "max_pressure": MaxPressureController,
+            "adaptive": AdaptivePriorityController,
+            "dqn": DQNPressLightController,
         }
         if name not in controllers:
             raise ValueError(
@@ -252,6 +260,8 @@ class SimulationRunner:
         vehicles_seen: set = set()
         depart_times: Dict[str, float] = {}
         travel_times: List[float] = []
+        vehicle_max_wait: Dict[str, float] = {}
+        emergency_waits: Dict[str, float] = {}
 
         try:
             traci.start(cmd)
@@ -265,6 +275,15 @@ class SimulationRunner:
                 for vid in traci.simulation.getDepartedIDList():
                     vehicles_seen.add(vid)
                     depart_times[vid] = sim_time
+
+                for vid in traci.vehicle.getIDList():
+                    try:
+                        w_acc = float(traci.vehicle.getAccumulatedWaitingTime(vid))
+                        vehicle_max_wait[vid] = max(vehicle_max_wait.get(vid, 0.0), w_acc)
+                        if traci.vehicle.getTypeID(vid) == "emergency" or traci.vehicle.getVehicleClass(vid) == "emergency":
+                            emergency_waits[vid] = max(emergency_waits.get(vid, 0.0), w_acc)
+                    except Exception:
+                        pass
 
                 arrived_ids = traci.simulation.getArrivedIDList()
                 throughput += len(arrived_ids)
@@ -361,6 +380,9 @@ class SimulationRunner:
             sum(total_queue_sum.values()) / (log_steps * len(total_queue_sum)), 2
         )
         final_mean_tt = round(sum(travel_times) / len(travel_times), 3) if travel_times else 0.0
+        import numpy as np
+        p95_wait = round(float(np.percentile(list(vehicle_max_wait.values()), 95)), 3) if vehicle_max_wait else 0.0
+        mean_emg_wait = round(sum(emergency_waits.values()) / len(emergency_waits), 3) if emergency_waits else 0.0
 
         return SimulationResults(
             scenario=self.scenario,
@@ -376,6 +398,9 @@ class SimulationRunner:
             per_approach_avg_wait=per_approach_avg_wait,
             per_approach_avg_count=per_approach_avg_count,
             mean_travel_time_s=final_mean_tt,
+            p95_waiting_time_s=p95_wait,
+            mean_emergency_wait_s=mean_emg_wait,
+            emergency_vehicles_count=len(emergency_waits),
             step_log=step_log,
             notes=f"Controller={self.controller}, Scenario={self.scenario}",
         )

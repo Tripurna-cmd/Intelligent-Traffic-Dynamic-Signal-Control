@@ -23,6 +23,8 @@ from fastapi import APIRouter, Query
 from backend.app.services.controllers.fixed_time   import FixedTimeController
 from backend.app.services.controllers.actuated     import ActuatedController
 from backend.app.services.controllers.max_pressure import MaxPressureController
+from backend.app.services.controllers.adaptive_priority import AdaptivePriorityController
+from backend.app.services.controllers.dqn_presslight import DQNPressLightController
 
 router = APIRouter()
 
@@ -38,10 +40,18 @@ _actuated.on_simulation_start()
 _max_pressure = MaxPressureController(tl_id="C")
 _max_pressure.on_simulation_start()
 
+_adaptive = AdaptivePriorityController(tl_id="C")
+_adaptive.on_simulation_start()
+
+_dqn = DQNPressLightController(tl_id="C")
+_dqn.on_simulation_start()
+
 _CONTROLLERS = {
     "fixed_time":   _fixed,
     "actuated":     _actuated,
     "max_pressure": _max_pressure,
+    "adaptive":     _adaptive,
+    "dqn":          _dqn,
 }
 _active_controller_name: str = "fixed_time"
 
@@ -66,7 +76,7 @@ def get_signal_state():
 
 @router.post("/controller")
 def set_controller(
-    name: Literal["fixed_time", "actuated", "max_pressure"] = Query(
+    name: Literal["fixed_time", "actuated", "max_pressure", "adaptive", "dqn"] = Query(
         ..., description="Controller to activate"
     )
 ):
@@ -119,3 +129,13 @@ def actuated_state():
 @router.get("/max_pressure/state")
 def max_pressure_state():
     return _max_pressure.get_current_state()
+
+
+@router.get("/adaptive/state")
+def adaptive_state():
+    return _adaptive.get_current_state()
+
+
+@router.get("/dqn/state")
+def dqn_state():
+    return _dqn.get_current_state()
