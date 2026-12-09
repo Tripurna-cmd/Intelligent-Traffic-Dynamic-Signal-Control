@@ -1,0 +1,22 @@
+# Project Python dependencies
+
+# Computer Vision
+opencv-python
+ultralytics
+lap
+
+# Machine Learning
+torch
+torchvision
+
+# Data Processing
+numpy
+pandas
+matplotlib
+
+# Configuration
+PyYAML
+python-dotenv
+
+# Testing
+pytest

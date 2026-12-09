@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='utf-8'?>
+<routes>
+    <vType id="car" vClass="passenger" length="4.5" maxSpeed="13.89" accel="2.6" decel="4.5" color="0,120,255" />
+    <vType id="motorcycle" vClass="motorcycle" length="2.0" maxSpeed="13.89" accel="3.0" decel="4.5" color="255,200,0" />
+    <vType id="bus" vClass="bus" length="12" maxSpeed="11.11" accel="1.2" decel="4.0" color="0,200,80" />
+    <vType id="truck" vClass="truck" length="10" maxSpeed="10" accel="1.0" decel="4.0" color="255,120,0" />
+    <vType id="ambulance" vClass="emergency" length="5.5" maxSpeed="13.89" color="255,255,255" />
+    <vType id="fire_engine" vClass="emergency" length="8" maxSpeed="13.89" color="255,0,0" />
+    <vTypeDistribution id="mixed_traffic" vTypes="car motorcycle bus truck" probs="0.55 0.30 0.08 0.07" />
+    <route id="N_left" edges="N_in E_out" />
+    <route id="N_straight" edges="N_in S_out" />
+    <route id="N_right" edges="N_in W_out" />
+    <route id="S_left" edges="S_in W_out" />
+    <route id="S_straight" edges="S_in N_out" />
+    <route id="S_right" edges="S_in E_out" />
+    <route id="E_left" edges="E_in S_out" />
+    <route id="E_straight" edges="E_in W_out" />
+    <route id="E_right" edges="E_in N_out" />
+    <route id="W_left" edges="W_in N_out" />
+    <route id="W_straight" edges="W_in E_out" />
+    <route id="W_right" edges="W_in S_out" />
+    <flow id="flow_0_N_left" type="mixed_traffic" route="N_left" begin="0" end="900" vehsPerHour="80" departLane="0" />
+    <flow id="flow_0_N_straight" type="mixed_traffic" route="N_straight" begin="0" end="900" vehsPerHour="240" departLane="1" />
+    <flow id="flow_0_N_right" type="mixed_traffic" route="N_right" begin="0" end="900" vehsPerHour="80" departLane="2" />
+    <flow id="flow_0_S_left" type="mixed_traffic" route="S_left" begin="0" end="900" vehsPerHour="60" departLane="0" />
+    <flow id="flow_0_S_straight" type="mixed_traffic" route="S_straight" begin="0" end="900" vehsPerHour="180" departLane="1" />
+    <flow id="flow_0_S_right" type="mixed_traffic" route="S_right" begin="0" end="900" vehsPerHour="60" departLane="2" />
+    <flow id="flow_0_E_left" type="mixed_traffic" route="E_left" begin="0" end="900" vehsPerHour="140" departLane="0" />
+    <flow id="flow_0_E_straight" type="mixed_traffic" route="E_straight" begin="0" end="900" vehsPerHour="420" departLane="1" />
+    <flow id="flow_0_E_right" type="mixed_traffic" route="E_right" begin="0" end="900" vehsPerHour="140" departLane="2" />
+    <flow id="flow_0_W_left" type="mixed_traffic" route="W_left" begin="0" end="900" vehsPerHour="40" departLane="0" />
+    <flow id="flow_0_W_straight" type="mixed_traffic" route="W_straight" begin="0" end="900" vehsPerHour="120" departLane="1" />
+    <flow id="flow_0_W_right" type="mixed_traffic" route="W_right" begin="0" end="900" vehsPerHour="40" departLane="2" />
+    <vehicle id="ambulance_01" type="ambulance" route="N_straight" depart="300" departLane="1" />
+    <flow id="flow_1_N_left" type="mixed_traffic" route="N_left" begin="900" end="1800" vehsPerHour="160" departLane="0" />
+    <flow id="flow_1_N_straight" type="mixed_traffic" route="N_straight" begin="900" end="1800" vehsPerHour="480" departLane="1" />
+    <flow id="flow_1_N_right" type="mixed_traffic" route="N_right" begin="900" end="1800" vehsPerHour="160" departLane="2" />
+    <flow id="flow_1_S_left" type="mixed_traffic" route="S_left" begin="900" end="1800" vehsPerHour="100" departLane="0" />
+    <flow id="flow_1_S_straight" type="mixed_traffic" route="S_straight" begin="900" end="1800" vehsPerHour="300" departLane="1" />
+    <flow id="flow_1_S_right" type="mixed_traffic" route="S_right" begin="900" end="1800" vehsPerHour="100" departLane="2" />
+    <flow id="flow_1_E_left" type="mixed_traffic" route="E_left" begin="900" end="1800" vehsPerHour="240" departLane="0" />
+    <flow id="flow_1_E_straight" type="mixed_traffic" route="E_straight" begin="900" end="1800" vehsPerHour="720" departLane="1" />
+    <flow id="flow_1_E_right" type="mixed_traffic" route="E_right" begin="900" end="1800" vehsPerHour="240" departLane="2" />
+    <flow id="flow_1_W_left" type="mixed_traffic" route="W_left" begin="900" end="1800" vehsPerHour="80" departLane="0" />
+    <flow id="flow_1_W_straight" type="mixed_traffic" route="W_straight" begin="900" end="1800" vehsPerHour="240" departLane="1" />
+    <flow id="flow_1_W_right" type="mixed_traffic" route="W_right" begin="900" end="1800" vehsPerHour="80" departLane="2" />
+    <vehicle id="fire_engine_01" type="fire_engine" route="E_straight" depart="1200" departLane="1" />
+    <flow id="flow_2_N_left" type="mixed_traffic" route="N_left" begin="1800" end="2700" vehsPerHour="220" departLane="0" />
+    <flow id="flow_2_N_straight" type="mixed_traffic" route="N_straight" begin="1800" end="2700" vehsPerHour="660" departLane="1" />
+    <flow id="flow_2_N_right" type="mixed_traffic" route="N_right" begin="1800" end="2700" vehsPerHour="220" departLane="2" />
+    <flow id="flow_2_S_left" type="mixed_traffic" route="S_left" begin="1800" end="2700" vehsPerHour="160" departLane="0" />
+    <flow id="flow_2_S_straight" type="mixed_traffic" route="S_straight" begin="1800" end="2700" vehsPerHour="480" departLane="1" />
+    <flow id="flow_2_S_right" type="mixed_traffic" route="S_right" begin="1800" end="2700" vehsPerHour="160" departLane="2" />
+    <flow id="flow_2_E_left" type="mixed_traffic" route="E_left" begin="1800" end="2700" vehsPerHour="100" departLane="0" />
+    <flow id="flow_2_E_straight" type="mixed_traffic" route="E_straight" begin="1800" end="2700" vehsPerHour="300" departLane="1" />
+    <flow id="flow_2_E_right" type="mixed_traffic" route="E_right" begin="1800" end="2700" vehsPerHour="100" departLane="2" />
+    <flow id="flow_2_W_left" type="mixed_traffic" route="W_left" begin="1800" end="2700" vehsPerHour="60" departLane="0" />
+    <flow id="flow_2_W_straight" type="mixed_traffic" route="W_straight" begin="1800" end="2700" vehsPerHour="180" departLane="1" />
+    <flow id="flow_2_W_right" type="mixed_traffic" route="W_right" begin="1800" end="2700" vehsPerHour="60" departLane="2" />
+    <vehicle id="ambulance_02" type="ambulance" route="S_straight" depart="2400" departLane="1" />
+    <flow id="flow_3_N_left" type="mixed_traffic" route="N_left" begin="2700" end="3600" vehsPerHour="60" departLane="0" />
+    <flow id="flow_3_N_straight" type="mixed_traffic" route="N_straight" begin="2700" end="3600" vehsPerHour="180" departLane="1" />
+    <flow id="flow_3_N_right" type="mixed_traffic" route="N_right" begin="2700" end="3600" vehsPerHour="60" departLane="2" />
+    <flow id="flow_3_S_left" type="mixed_traffic" route="S_left" begin="2700" end="3600" vehsPerHour="80" departLane="0" />
+    <flow id="flow_3_S_straight" type="mixed_traffic" route="S_straight" begin="2700" end="3600" vehsPerHour="240" departLane="1" />
+    <flow id="flow_3_S_right" type="mixed_traffic" route="S_right" begin="2700" end="3600" vehsPerHour="80" departLane="2" />
+    <flow id="flow_3_E_left" type="mixed_traffic" route="E_left" begin="2700" end="3600" vehsPerHour="100" departLane="0" />
+    <flow id="flow_3_E_straight" type="mixed_traffic" route="E_straight" begin="2700" end="3600" vehsPerHour="300" departLane="1" />
+    <flow id="flow_3_E_right" type="mixed_traffic" route="E_right" begin="2700" end="3600" vehsPerHour="100" departLane="2" />
+    <flow id="flow_3_W_left" type="mixed_traffic" route="W_left" begin="2700" end="3600" vehsPerHour="40" departLane="0" />
+    <flow id="flow_3_W_straight" type="mixed_traffic" route="W_straight" begin="2700" end="3600" vehsPerHour="120" departLane="1" />
+    <flow id="flow_3_W_right" type="mixed_traffic" route="W_right" begin="2700" end="3600" vehsPerHour="40" departLane="2" />
+</routes>

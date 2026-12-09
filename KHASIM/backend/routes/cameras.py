@@ -1,0 +1,1 @@
+"""Camera feed API routes."""

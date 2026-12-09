@@ -1,0 +1,33 @@
+# Camera configurations
+cameras: {}
+
+cameras:
+  north:
+    name: North Camera
+    source: videos/north.mp4
+    type: video
+    enabled: true
+
+  south:
+    name: South Camera
+    source: videos/south.mp4
+    type: video
+    enabled: false
+
+  east:
+    name: East Camera
+    source: videos/east.mp4
+    type: video
+    enabled: false
+
+  west:
+    name: West Camera
+    source: videos/west.mp4
+    type: video
+    enabled: false
+
+processing:
+  width: 960
+  height: 540
+  target_fps: 10
+  device: cpu

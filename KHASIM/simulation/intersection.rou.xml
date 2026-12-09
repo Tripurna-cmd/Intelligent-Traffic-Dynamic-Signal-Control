@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<routes>
+    <vType id="car" vClass="passenger" accel="2.6" decel="4.5" length="5" maxSpeed="13.89" sigma="0.5" />
+    <route id="route_N" edges="N_in S_out" />
+    <route id="route_S" edges="S_in N_out" />
+    <route id="route_E" edges="E_in W_out" />
+    <route id="route_W" edges="W_in E_out" />
+    <flow id="flow_N" type="car" route="route_N" begin="0" end="3600" vehsPerHour="600" departLane="best" />
+    <flow id="flow_S" type="car" route="route_S" begin="0" end="3600" vehsPerHour="400" departLane="best" />
+    <flow id="flow_E" type="car" route="route_E" begin="0" end="3600" vehsPerHour="1000" departLane="best" />
+    <flow id="flow_W" type="car" route="route_W" begin="0" end="3600" vehsPerHour="200" departLane="best" />
+</routes>
