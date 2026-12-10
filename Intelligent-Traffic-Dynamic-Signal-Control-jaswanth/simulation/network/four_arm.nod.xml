@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SignalX — Four-Arm Intersection Nodes
+  Built from the existing intersection.net.xml geometry.
+  Junction J0 = centre (traffic_light)
+  J1 = North stub,  J2 = East stub,  J3 = South stub,  J4 = West stub
+-->
+<nodes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/nodes_file.xsd">
+    <node id="J0" x="5.77"   y="11.69"  type="traffic_light"/>
+    <node id="J1" x="5.77"   y="48.73"  type="dead_end"/>
+    <node id="J2" x="36.48"  y="11.13"  type="dead_end"/>
+    <node id="J3" x="5.35"   y="-27.46" type="dead_end"/>
+    <node id="J4" x="-31.97" y="11.83"  type="dead_end"/>
+</nodes>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+    <input>
+        <net-file    value="../network/four_arm.net.xml"/>
+        <route-files value="../routes/asymmetric.rou.xml"/>
+    </input>
+    <time><begin value="0"/><end value="3600"/><step-length value="1"/></time>
+    <processing><time-to-teleport value="300"/></processing>
+    <random_number><seed value="42"/></random_number>
+    <output>
+        <tripinfo-output value="../output/asymmetric_tripinfo.xml"/>
+        <queue-output    value="../output/asymmetric_queue.xml"/>
+        <summary-output  value="../output/asymmetric_summary.xml"/>
+    </output>
+</configuration>

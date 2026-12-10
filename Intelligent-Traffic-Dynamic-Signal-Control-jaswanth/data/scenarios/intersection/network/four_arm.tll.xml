@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SignalX - Traffic-Light Definition File
+  Defines signal phases for junction "C" (four-approach intersection).
+
+  Link index mapping (from netconvert output):
+    0  : NC lane0 to CW  (North right-turn)
+    1  : NC lane0 to CS  (North through)
+    2  : NC lane1 to CS  (North through)
+    3  : NC lane1 to CE  (North left-turn)
+    4  : EC lane0 to CN  (East right-turn)
+    5  : EC lane0 to CW  (East through)
+    6  : EC lane1 to CW  (East through)
+    7  : EC lane1 to CS  (East left-turn)
+    8  : SC lane0 to CE  (South right-turn)
+    9  : SC lane0 to CN  (South through)
+    10 : SC lane1 to CN  (South through)
+    11 : SC lane1 to CW  (South left-turn)
+    12 : WC lane0 to CS  (West right-turn)
+    13 : WC lane0 to CE  (West through)
+    14 : WC lane1 to CE  (West through)
+    15 : WC lane1 to CN  (West left-turn)
+
+  Phase plan (cycle = 94 s):
+    Phase 0 : NS GREEN  - 42s
+    Phase 1 : NS YELLOW - 3s
+    Phase 2 : ALL RED   - 2s
+    Phase 3 : EW GREEN  - 42s
+    Phase 4 : EW YELLOW - 3s
+    Phase 5 : ALL RED   - 2s
+
+  SAFETY: NS and EW movements never receive green simultaneously.
+-->
+<tlLogics xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/tllogic_file.xsd">
+
+    <tlLogic id="C" type="static" programID="baseline_fixed" offset="0">
+        <phase duration="42" state="GGGgrrrrGGGgrrrr"/>
+        <phase duration="3"  state="yyyyrrrryyyyrrrr"/>
+        <phase duration="2"  state="rrrrrrrrrrrrrrrr"/>
+        <phase duration="42" state="rrrrGGGgrrrrGGGg"/>
+        <phase duration="3"  state="rrrryyyyrrrryyyy"/>
+        <phase duration="2"  state="rrrrrrrrrrrrrrrr"/>
+    </tlLogic>
+
+</tlLogics>
