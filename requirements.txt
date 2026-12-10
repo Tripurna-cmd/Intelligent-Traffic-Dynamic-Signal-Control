@@ -1,0 +1,19 @@
+fastapi
+uvicorn[standard]
+pydantic-settings
+python-dotenv
+httpx
+numpy
+# --- SUMO / TraCI ---
+# traci is bundled with SUMO installation.
+# After installing SUMO from https://sumo.dlr.de/docs/Downloads.php
+# either use: pip install traci
+# or add %SUMO_HOME%\tools to PYTHONPATH.
+# traci
+# --- Computer Vision (Week 2) ---
+ultralytics
+opencv-python
+# --- Data and evaluation ---
+pandas
+matplotlib
+scipy

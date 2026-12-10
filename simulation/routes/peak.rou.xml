@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SignalX — Scenario 2: Peak Demand (~1200 veh/h, 3x off-peak, uniform)
+  Seed: 42 | Duration: 3600 s
+-->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+
+    <vType id="car"   accel="2.6" decel="4.5" sigma="0.5" length="4.5"  minGap="2.5" maxSpeed="13.89" guiShape="passenger" color="0.8,0.8,0.8"/>
+    <vType id="bus"   accel="1.2" decel="4.0" sigma="0.3" length="12.0" minGap="3.0" maxSpeed="11.11" guiShape="bus"       color="0.2,0.5,0.9"/>
+    <vType id="truck" accel="1.0" decel="3.5" sigma="0.4" length="10.0" minGap="3.0" maxSpeed="11.11" guiShape="truck"     color="0.6,0.3,0.1"/>
+
+    <route id="N_S" edges="-E0 E2"/>
+    <route id="N_E" edges="-E0 E1"/>
+    <route id="N_W" edges="-E0 E3"/>
+    <route id="E_W" edges="-E1 E3"/>
+    <route id="E_N" edges="-E1 E0"/>
+    <route id="E_S" edges="-E1 E2"/>
+    <route id="S_N" edges="-E2 E0"/>
+    <route id="S_W" edges="-E2 E3"/>
+    <route id="S_E" edges="-E2 E1"/>
+    <route id="W_E" edges="-E3 E1"/>
+    <route id="W_N" edges="-E3 E0"/>
+    <route id="W_S" edges="-E3 E2"/>
+
+    <!-- === PEAK FLOWS (~1200 veh/h total) === -->
+    <flow id="f_N_S" route="N_S" type="car"   begin="0" end="3600" vehsPerHour="108" departLane="best" departSpeed="max"/>
+    <flow id="f_N_E" route="N_E" type="car"   begin="0" end="3600" vehsPerHour="60"  departLane="best" departSpeed="max"/>
+    <flow id="f_N_W" route="N_W" type="car"   begin="0" end="3600" vehsPerHour="48"  departLane="best" departSpeed="max"/>
+    <flow id="f_E_W" route="E_W" type="car"   begin="0" end="3600" vehsPerHour="102" departLane="best" departSpeed="max"/>
+    <flow id="f_E_N" route="E_N" type="car"   begin="0" end="3600" vehsPerHour="54"  departLane="best" departSpeed="max"/>
+    <flow id="f_E_S" route="E_S" type="car"   begin="0" end="3600" vehsPerHour="42"  departLane="best" departSpeed="max"/>
+    <flow id="f_S_N" route="S_N" type="car"   begin="0" end="3600" vehsPerHour="102" departLane="best" departSpeed="max"/>
+    <flow id="f_S_E" route="S_E" type="car"   begin="0" end="3600" vehsPerHour="60"  departLane="best" departSpeed="max"/>
+    <flow id="f_S_W" route="S_W" type="car"   begin="0" end="3600" vehsPerHour="48"  departLane="best" departSpeed="max"/>
+    <flow id="f_W_E" route="W_E" type="car"   begin="0" end="3600" vehsPerHour="96"  departLane="best" departSpeed="max"/>
+    <flow id="f_W_N" route="W_N" type="car"   begin="0" end="3600" vehsPerHour="54"  departLane="best" departSpeed="max"/>
+    <flow id="f_W_S" route="W_S" type="car"   begin="0" end="3600" vehsPerHour="42"  departLane="best" departSpeed="max"/>
+    <flow id="f_N_S_t" route="N_S" type="truck" begin="0" end="3600" vehsPerHour="12" departLane="best" departSpeed="max"/>
+    <flow id="f_S_N_t" route="S_N" type="truck" begin="0" end="3600" vehsPerHour="12" departLane="best" departSpeed="max"/>
+    <flow id="f_E_W_t" route="E_W" type="truck" begin="0" end="3600" vehsPerHour="12" departLane="best" departSpeed="max"/>
+    <flow id="f_W_E_t" route="W_E" type="truck" begin="0" end="3600" vehsPerHour="12" departLane="best" departSpeed="max"/>
+    <flow id="f_N_S_b" route="N_S" type="bus"   begin="0" end="3600" vehsPerHour="8"  departLane="best" departSpeed="max"/>
+    <flow id="f_S_N_b" route="S_N" type="bus"   begin="0" end="3600" vehsPerHour="8"  departLane="best" departSpeed="max"/>
+
+</routes>

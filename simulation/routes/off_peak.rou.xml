@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SignalX — Scenario 1: Off-Peak Demand  (~400 veh/h, uniform)
+  Seed: 42 | Duration: 3600 s | Assumptions: not measured data
+
+  Edge mapping from intersection.net.xml:
+    North approach inbound : -E0  (J1 -> J0)
+    East  approach inbound : -E1  (J2 -> J0)
+    South approach inbound : -E2  (J3 -> J0)
+    West  approach inbound : -E3  (J4 -> J0)
+    North outbound         :  E0  (J0 -> J1)
+    East  outbound         :  E1  (J0 -> J2)
+    South outbound         :  E2  (J0 -> J3)
+    West  outbound         :  E3  (J0 -> J4)
+-->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+
+    <!-- Vehicle types -->
+    <vType id="car"   accel="2.6" decel="4.5" sigma="0.5" length="4.5"
+           minGap="2.5" maxSpeed="13.89" guiShape="passenger" color="0.8,0.8,0.8"/>
+    <vType id="bus"   accel="1.2" decel="4.0" sigma="0.3" length="12.0"
+           minGap="3.0" maxSpeed="11.11" guiShape="bus"       color="0.2,0.5,0.9"/>
+    <vType id="truck" accel="1.0" decel="3.5" sigma="0.4" length="10.0"
+           minGap="3.0" maxSpeed="11.11" guiShape="truck"     color="0.6,0.3,0.1"/>
+
+    <!-- Routes: 12 OD pairs (through + left + right for each of 4 approaches) -->
+    <route id="N_S" edges="-E0 E2"/>
+    <route id="N_E" edges="-E0 E1"/>
+    <route id="N_W" edges="-E0 E3"/>
+    <route id="E_W" edges="-E1 E3"/>
+    <route id="E_N" edges="-E1 E0"/>
+    <route id="E_S" edges="-E1 E2"/>
+    <route id="S_N" edges="-E2 E0"/>
+    <route id="S_W" edges="-E2 E3"/>
+    <route id="S_E" edges="-E2 E1"/>
+    <route id="W_E" edges="-E3 E1"/>
+    <route id="W_N" edges="-E3 E0"/>
+    <route id="W_S" edges="-E3 E2"/>
+
+    <!-- === OFF-PEAK FLOWS (~400 veh/h total) === -->
+    <!-- North approach -->
+    <flow id="f_N_S" route="N_S" type="car"   begin="0" end="3600" vehsPerHour="36" departLane="best" departSpeed="max"/>
+    <flow id="f_N_E" route="N_E" type="car"   begin="0" end="3600" vehsPerHour="20" departLane="best" departSpeed="max"/>
+    <flow id="f_N_W" route="N_W" type="car"   begin="0" end="3600" vehsPerHour="16" departLane="best" departSpeed="max"/>
+    <!-- East approach -->
+    <flow id="f_E_W" route="E_W" type="car"   begin="0" end="3600" vehsPerHour="34" departLane="best" departSpeed="max"/>
+    <flow id="f_E_N" route="E_N" type="car"   begin="0" end="3600" vehsPerHour="18" departLane="best" departSpeed="max"/>
+    <flow id="f_E_S" route="E_S" type="car"   begin="0" end="3600" vehsPerHour="14" departLane="best" departSpeed="max"/>
+    <!-- South approach -->
+    <flow id="f_S_N" route="S_N" type="car"   begin="0" end="3600" vehsPerHour="34" departLane="best" departSpeed="max"/>
+    <flow id="f_S_E" route="S_E" type="car"   begin="0" end="3600" vehsPerHour="20" departLane="best" departSpeed="max"/>
+    <flow id="f_S_W" route="S_W" type="car"   begin="0" end="3600" vehsPerHour="16" departLane="best" departSpeed="max"/>
+    <!-- West approach -->
+    <flow id="f_W_E" route="W_E" type="car"   begin="0" end="3600" vehsPerHour="32" departLane="best" departSpeed="max"/>
+    <flow id="f_W_N" route="W_N" type="car"   begin="0" end="3600" vehsPerHour="18" departLane="best" departSpeed="max"/>
+    <flow id="f_W_S" route="W_S" type="car"   begin="0" end="3600" vehsPerHour="14" departLane="best" departSpeed="max"/>
+    <!-- Trucks (all approaches, through movements only) -->
+    <flow id="f_N_S_t" route="N_S" type="truck" begin="0" end="3600" vehsPerHour="4" departLane="best" departSpeed="max"/>
+    <flow id="f_S_N_t" route="S_N" type="truck" begin="0" end="3600" vehsPerHour="4" departLane="best" departSpeed="max"/>
+    <flow id="f_E_W_t" route="E_W" type="truck" begin="0" end="3600" vehsPerHour="4" departLane="best" departSpeed="max"/>
+    <flow id="f_W_E_t" route="W_E" type="truck" begin="0" end="3600" vehsPerHour="4" departLane="best" departSpeed="max"/>
+    <!-- Buses -->
+    <flow id="f_N_S_b" route="N_S" type="bus"   begin="0" end="3600" vehsPerHour="2" departLane="best" departSpeed="max"/>
+    <flow id="f_S_N_b" route="S_N" type="bus"   begin="0" end="3600" vehsPerHour="2" departLane="best" departSpeed="max"/>
+
+</routes>

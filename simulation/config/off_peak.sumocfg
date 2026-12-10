@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SignalX — SUMO Config: Off-Peak Scenario
+  Network: four_arm.net.xml (traffic_light junction J0, 16-char state)
+  Duration: 3600 s | Seed: 42
+-->
+<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+    <input>
+        <net-file    value="../network/four_arm.net.xml"/>
+        <route-files value="../routes/off_peak.rou.xml"/>
+    </input>
+    <time>
+        <begin value="0"/>
+        <end   value="3600"/>
+        <step-length value="1"/>
+    </time>
+    <processing>
+        <time-to-teleport value="300"/>
+    </processing>
+    <random_number>
+        <seed value="42"/>
+    </random_number>
+    <output>
+        <tripinfo-output value="../output/off_peak_tripinfo.xml"/>
+        <queue-output    value="../output/off_peak_queue.xml"/>
+        <summary-output  value="../output/off_peak_summary.xml"/>
+    </output>
+</configuration>

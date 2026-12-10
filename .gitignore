@@ -1,0 +1,42 @@
+# Python & Virtual Environments
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.dist/
+
+# Environment & Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# VS Code & OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Model Weights & Ultralytics Cache
+*.pt
+*.pth
+*.onnx
+models/detection/.ultralytics/
+
+# Video Files & Large Media
+*.mp4
+*.avi
+*.mkv
+*.mov
+
+# Temporary SUMO / Check / Generated Outputs
+*.log
+*.tmp
+*.netccfg
+network_check.*
+intersection.net.xml
+data/scenarios/generated/
+data/results/
+evaluation/logs/
+simulation/output/
